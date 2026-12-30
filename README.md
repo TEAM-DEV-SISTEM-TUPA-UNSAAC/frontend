@@ -32,6 +32,7 @@ cp .env.example .env.local
 | Variable | Descripción | Valor por defecto |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_URL` | URL base de la API del backend | `http://localhost:8000/api/v1` |
+| `CATALOGO_API_INTERNAL_URL` | URL que usa Next.js desde el servidor cuando Django está en otra red o contenedor | El valor de `NEXT_PUBLIC_API_URL` |
 
 `.env.local` no se versiona; `.env.example` sí se versiona como documentación.
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -36,9 +37,9 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-        <Navbar />
+        <Suspense fallback={null}><Navbar /></Suspense>
         <main style={{ flex: 1 }}>{children}</main>
-        <Footer />
+        <Suspense fallback={null}><Footer /></Suspense>
       </body>
     </html>
   );

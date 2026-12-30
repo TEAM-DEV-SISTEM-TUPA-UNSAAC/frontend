@@ -15,7 +15,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2.5rem;
   padding-bottom: 3rem;
 }
@@ -92,16 +92,6 @@
   transform: translateX(2px);
 }
 
-.institutionalNote {
-  background-color: #f8fafc;
-  border: 1px solid var(--border-light);
-  border-radius: 8px;
-  padding: 1rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  line-height: 1.55;
-}
-
 /* --- BOTTOM BAR --- */
 .bottomBar {
   border-top: 1px solid var(--border-light);
@@ -120,22 +110,6 @@
   gap: 1rem;
   font-size: 0.8rem;
   color: var(--text-muted);
-}
-
-.bottomLinks {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.bottomLink {
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.bottomLink:hover {
-  color: var(--text-primary);
 }
 
 @media (max-width: 992px) {
