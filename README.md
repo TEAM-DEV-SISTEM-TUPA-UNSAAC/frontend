@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TUPA UNSAAC - Frontend
 
-## Getting Started
+Frontend del Portal TUPA de la UNSAAC construido con Next.js (App Router), React, TypeScript y Tailwind CSS. La gestión de paquetes se estandariza con **pnpm** y el lockfile `pnpm-lock.yaml`.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 24 (compatible con Next.js 16)
+- pnpm 12 (`corepack enable` habilita la versión declarada en `package.json`)
+- Docker y Docker Compose (opcional)
+
+## Instalación local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd frontend
+
+corepack enable
+pnpm install --frozen-lockfile
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variables de entorno
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copia la plantilla:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Windows (PowerShell)
+Copy-Item .env.example .env.local
 
-## Learn More
+# Linux / macOS
+cp .env.example .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Descripción | Valor por defecto |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | URL base de la API del backend | `http://localhost:8000/api/v1` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`.env.local` no se versiona; `.env.example` sí se versiona como documentación.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+```bash
+# Servidor de desarrollo en http://localhost:3000
+pnpm dev
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Verificación de lint
+pnpm lint
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Build de producción
+pnpm build
+
+# Servidor de producción (requiere build previo)
+pnpm start
+```
+
+## Docker
+
+```bash
+docker compose up --build
+```
+
+El `Dockerfile` define etapas `dev`, `builder` y `runner`. El `docker-compose.yml` usa la etapa `dev` con recarga en caliente en `http://localhost:3000`; para una imagen de producción:
+
+```bash
+docker build --target runner -t tupa-frontend .
+docker run --rm -p 3000:3000 tupa-frontend
+```
+
+## Estructura
+
+```text
+frontend/
+├── app/                  # App Router de Next.js (layout, page, estilos globales)
+├── public/               # Recursos estáticos
+├── .env.example
+├── Dockerfile
+├── docker-compose.yml
+├── next.config.ts
+├── package.json
+├── pnpm-lock.yaml
+└── tsconfig.json
+```
