@@ -4,7 +4,8 @@
 **Issue:** #18 — `[QA] Plan de pruebas, validación CSV vs API y QA Responsive del Portal Ciudadano`  
 **Sprint:** Sprint 2 (HU-06)  
 **Fecha de ejecución:** 2026-12-30  
-**Estado global:** **PARCIAL — BACKEND/API VERIFICADO; FRONTEND Y RESPONSIVE BLOQUEADOS**
+**Última actualización:** 2026-12-30 — re-ejecución sobre `origin/dev` `68da24c` tras el PR #16 (corrección de backend #15)  
+**Estado global:** **PARCIAL — BACKEND/API VERIFICADO (BUG #15 CORREGIDO); FRONTEND Y RESPONSIVE BLOQUEADOS**
 
 ---
 
@@ -16,7 +17,7 @@ Se ejecutó una auditoría real sobre una copia de trabajo del backend en `origi
 |---|---:|---:|---:|---:|---:|---|
 | Integridad CSV ↔ API (muestra 15) | 15 | 15 | 15 | 0 | 0 | 16/16 campos coinciden por registro |
 | Integridad CSV ↔ API ↔ UI (muestra 15) | 15 | 0 | 0 | 0 | 15 | No existe UI de catálogo/detalle |
-| Pruebas de API (HTTP) | 58 | 58 | 58 | 0 | 0 | PASS técnico; ver defecto de datos #15 |
+| Pruebas de API (HTTP) | 58 | 58 | 58 | 0 | 0 | PASS; bug #15 corregido en `68da24c` y re-verificado |
 | Suite Django existente | 28 | 28 | 28 | 0 | 0 | `python manage.py test -v 1` |
 | Pruebas funcionales frontend | 12 | 0 | 0 | 0 | 12 | `/catalogo` y detalle devuelven 404 |
 | Responsive / cross-browser | 6 | 0 | 0 | 0 | 6 | Sin UI implementada |
@@ -24,9 +25,9 @@ Se ejecutó una auditoría real sobre una copia de trabajo del backend en `origi
 **Veredicto:**
 
 - **CSV ↔ API:** APTO. La muestra de 15 procedimientos coincide en los 16 campos auditados; los 115 procedimientos, 439 requisitos y KPIs agregados son consistentes con los CSV.
-- **API:** APTO técnicamente (58/58 verificaciones HTTP y 28/28 tests Django), pero **no apta para cerrar el Sprint 2** por el defecto de datos **backend #15**: todas las categorías quedan en `grupo_portal=administrativo`.
+- **API:** APTO (58/58 verificaciones HTTP y 28/28 tests Django). El bug **backend #15** fue corregido mediante PR #16 (`68da24c` en `dev`) y re-verificado: los cinco grupos devuelven los conteos esperados (admisión 40, certificados 23, posgrado 19, administrativo 17, grados 16).
 - **Frontend / UI:** **NO VERIFICABLE**. El repositorio frontend solo contiene el starter de Next.js; `/catalogo`, `/catalogo/PA51000A49`, `/ayuda` y `/healp` devuelven 404.
-- **Criterio de aceptación del issue** (100 % de casos P0/P1 en PASS): **NO CUMPLIDO** mientras sigan abiertos los bloqueos de frontend #14–#17 y el bug backend #15.
+- **Criterio de aceptación del issue** (100 % de casos P0/P1 en PASS): **NO CUMPLIDO** mientras sigan abiertos los bloqueos de frontend #14–#17.
 - **Entregable documental:** este archivo, basado únicamente en ejecuciones reales.
 
 ---
@@ -56,9 +57,9 @@ Se ejecutó una auditoría real sobre una copia de trabajo del backend en `origi
 
 | Dependencia | Issue | Estado verificado | Impacto en QA |
 |---|---|---|---|
-| S2-05 — Seeder CSV | backend #6 | Abierto; código presente en `dev` | Permitió sembrar 115 procedimientos y 439 requisitos |
-| S2-06 — API paginada | backend #7 | Abierto; código presente en `dev` | Endpoints disponibles y probados |
-| S2-07 — Detalle, KPIs y filtros | backend #8 | Abierto; código presente en `dev` | Endpoints disponibles; ver bug #15 |
+| S2-05 — Seeder CSV | backend #6 | Cerrado; fix #15 / PR #16 en `dev` | Permitió sembrar 115 procedimientos y 439 requisitos |
+| S2-06 — API paginada | backend #7 | Cerrado; código presente en `dev` | Endpoints disponibles y probados |
+| S2-07 — Detalle, KPIs y filtros | backend #8 | Cerrado; fix #15 / PR #16 en `dev` | Endpoints disponibles; bug #15 corregido y verificado |
 | S2-08 — Portal Ciudadano UI | frontend #14 | Abierto; sin implementación en `main` | Bloquea QA funcional/UI |
 | S2-09 — Catálogo y paginación | frontend #15 | Abierto; sin implementación | Bloquea catálogo, pills y filtros |
 | S2-10 — Ficha de detalle | frontend #16 | Abierto; sin implementación | Bloquea tabs, acordeones, CTA y 404 |
@@ -117,15 +118,19 @@ Se ejecutó una auditoría real sobre una copia de trabajo del backend en `origi
 | API → UI | **BLOQUEADO**; 0/15 verificables porque `/catalogo` y `/catalogo/<codigo>` devuelven 404 |
 | Requisitos | **PASS** en la muestra; cantidades y contenido devueltos coinciden con `tupa_requisitos.csv` |
 
-### 4.4 Defecto detectado durante la auditoría
+### 4.4 Defecto detectado y corregido
 
-**BUG-QA-01 — backend issue #15 (abierto, etiquetas `bug`, `data`, `seeder`, `sprint-2`, `priority:high`)**  
-Todas las categorías se crean con `grupo_portal=administrativo`; `GET /api/v1/catalogo/filtros/` devuelve un único grupo (`administrativo`, 115) y los filtros `?grupo_portal=grados` / `?grupo_portal=admision` devuelven 0. Aunque el CSV no trae una columna `grupo_portal`, el impacto es real en los pills/KPIs del portal: existen 9 procedimientos en “Grados, títulos y tesis” y 6 en “Admisión y traslados”, pero quedan bajo administrativo.
+**BUG-QA-01 — backend issue #15 (corregido y re-verificado)**  
+En la auditoría inicial sobre `origin/dev` (`8116213`), todas las categorías se creaban con `grupo_portal=administrativo`: `GET /api/v1/catalogo/filtros/` devolvía un único grupo (`administrativo`, 115) y `?grupo_portal=grados` / `?grupo_portal=admision` devolvían 0. El CSV no trae una columna `grupo_portal`, pero el impacto era real en los pills/KPIs del portal.
 
-- Evidencia: `GET /api/v1/catalogo/filtros/` → `grupos_portal: [{slug: administrativo, count: 115}]`.
-- Evidencia: `GET /api/v1/catalogo/procedimientos/?grupo_portal=grados` → `count: 0`.
-- Impacto: bloquea los accesos rápidos por grupo definidos en frontend #15 y #17.
-- Clasificación QA: **defecto de datos/API abierto**, no un PASS de negocio. Los casos API-03.03 y API-03.05 son PASS solo respecto de la consistencia del filtro sobre datos ya defectuosos; su expectativa de negocio sigue pendiente de corrección.
+- **Corrección:** PR #16 (`0a94521`, merge `68da24c` en `dev`) asigna el grupo de las 20 categorías y actualiza las categorías ya cargadas al reimportar.
+- **Validación post-fix sobre `origin/dev` (`68da24c`), base resembrada desde CSV:**
+  - `GET /api/v1/catalogo/filtros/` → 5 grupos: `admision` 40, `certificados` 23, `posgrado` 19, `administrativo` 17, `grados` 16.
+  - `?grupo_portal=admision` → 40; `?grupo_portal=grados` → 16; `?grupo_portal=certificados` → 23; `?grupo_portal=posgrado` → 19; `?grupo_portal=administrativo` → 17.
+  - KPIs: 115 procedimientos, 439 requisitos, 64 virtuales, 51 presenciales, 17 gratuitos; `categorias_principales` refleja los 5 grupos.
+- **Re-ejecución:** 15/15 integridad y 58/58 casos HTTP PASS; `python manage.py test` → 28/28 PASS.
+- **Notas de casos combinados:** API-03.03 (`grados` + `PA` + presencial) devuelve 0 por falta de coincidencias reales, mientras `grupo_portal=grados` solo devuelve 16; API-03.05 (`admision` + virtual + plazo 2a5) ahora devuelve 13.
+- **Estado:** corregido en `dev` y validado; issue #15 cerrado.
 
 ---
 
@@ -147,7 +152,7 @@ Todas las categorías se crean con `grupo_portal=administrativo`; `GET /api/v1/c
 |---|---:|---:|---:|---|
 | API-01 Paginación | 6 | 6 | 0 | default 12, page 2, página 10 (7 ítems), página 11 → 404, `page_size=5`, tope 50 |
 | API-02 Filtros individuales y alias | 29 | 29 | 0 | categoría por ID/slug, grupo, tipo, modalidad, plazo, gratuidad, pago, silencio, evaluación, unidad |
-| API-03 Filtros combinados | 5 | 5 | 0 | 2 con resultados; 2 con `grupo_portal` devuelven 0 por bug #15 |
+| API-03 Filtros combinados | 5 | 5 | 0 | 4 con resultados (incluye `admision` → 13); 1 sin coincidencias reales |
 | API-04 Búsqueda | 9 | 9 | 0 | nombre, código, mayúsculas, tilde/sin tilde, `N° 20530`, vacío |
 | API-05 Código inexistente | 1 | 1 | 0 | `PA99999999` → 404 JSON |
 | API-06 CORS | 4 | 4 | 0 | origen permitido, preflight, origen no permitido, `127.0.0.1` |
@@ -163,6 +168,8 @@ Todas las categorías se crean con `grupo_portal=administrativo`; `GET /api/v1/c
 | API-01.03 | Última página | `/procedimientos/?page=10` | 200, 7 ítems, `next=null` | 200, 7 ítems, `next=null` | PASS |
 | API-01.04 | Página inexistente | `/procedimientos/?page=11` | 404 | 404, `{"detail":"Página inválida."}` | PASS |
 | API-01.06 | `page_size` sobre máximo | `/procedimientos/?page_size=100` | tope 50, 3 páginas | 200, page_size 50, 3 páginas | PASS |
+| API-02.03 | `grupo_portal` (primer grupo) | `/procedimientos/?grupo_portal=admision` | count 40 | count 40 | PASS |
+| API-GRUPOS | Cinco filtros `grupo_portal` | `/procedimientos/?grupo_portal=<slug>` | admision 40, grados 16, certificados 23, posgrado 19, administrativo 17 | cinco conteos coinciden | PASS |
 | API-02.04 | `tipo=PA` | `/procedimientos/?tipo=PA` | count 39 | count 39 | PASS |
 | API-02.05 | `tipo=PE` | `/procedimientos/?tipo=PE` | count 76 | count 76 | PASS |
 | API-02.07 | `canal_virtual=true` | `/procedimientos/?canal_virtual=true` | count 64 | count 64 | PASS |
@@ -175,7 +182,9 @@ Todas las categorías se crean con `grupo_portal=administrativo`; `GET /api/v1/c
 | API-02.29 | multivalor `silencio=positivo,negativo` | `/procedimientos/?silencio=positivo%2Cnegativo` | count 38 | count 38 | PASS |
 | API-03.01 | `q=tesis&modalidad=VIRTUAL&tipo=PA` | catálogo | count 9 | 9 códigos coincidentes | PASS |
 | API-03.02 | virtual + gratuito + silencio negativo | catálogo | 2 (`PA51001D0B`, `PA510077C8`) | 2 coincidentes | PASS |
+| API-03.03 | `grupo_portal=grados&tipo=PA&canal_virtual=false` | catálogo | 0 (sin coincidencias; `grados` solo devuelve 16) | 0 | PASS |
 | API-03.04 | `q=constancia&modalidad=VIRTUAL&pago=hasta_50` | catálogo | 2 (`SE51009B57`, `SE5100E2CC`) | 2 coincidentes | PASS |
+| API-03.05 | `grupo_portal=admision&canal_virtual=true&plazo=2a5` | catálogo | 13 | 13 códigos coincidentes | PASS |
 | API-04.01 | Nombre completo con tilde | `/procedimientos/?q=Admisión de Titulados o Graduados` | 1 (`PA51000A49`) | 1 | PASS |
 | API-04.04 | Mayúsculas sin tilde | `q=ADMISION DE TITULADOS O GRADUADOS` | mismo resultado que con tilde | 1, equivalencia confirmada | PASS |
 | API-04.05/06 | `matrícula` vs `matricula` | búsqueda | 22 y equivalencia | 22 y equivalencia | PASS |
@@ -186,14 +195,14 @@ Todas las categorías se crean con `grupo_portal=administrativo`; `GET /api/v1/c
 | API-06.02 | Preflight permitido | `OPTIONS /health/` | 200, métodos y headers | 200, `DELETE, GET, OPTIONS, PATCH, POST, PUT` y headers permitidos | PASS |
 | API-06.03 | Origen no permitido | `Origin: https://malicious.example.com` | sin `ACAO` | GET/preflight 200 sin `ACAO` | PASS |
 | API-06.04 | CORS catálogo/127.0.0.1 | `/procedimientos/?page_size=1` | ambos orígenes locales permitidos | ambos `ACAO` correctos | PASS |
-| API-KPIS | KPIs y filtros | `/kpis/`, `/filtros/` | totales y agregados consistentes | 115, 439, 64, 51, 17, 1, 76, 8.45; filtros 20 categorías / 13 unidades / 1 grupo | PASS técnico con bug #15 |
+| API-KPIS | KPIs y filtros | `/kpis/`, `/filtros/` | totales y agregados consistentes | 115, 439, 64, 51, 17, 1, 76, 8.45; filtros 20 categorías / 13 unidades / 5 grupos | PASS |
 | API-EXTRA.01–03 | Orden y fallback | `ordering=codigo`, `-monto_principal`, inválido | orden correcto / fallback a código | verificado en respuestas reales | PASS |
 
 ### 5.4 Suite Django existente
 
 | Comando | Resultado |
 |---|---|
-| `python manage.py test -v 1` sobre `origin/dev` | **28 pruebas ejecutadas, 28 PASS**, 0 fallos, 2.194 s |
+| `python manage.py test -v 1` sobre `origin/dev` (`68da24c`) | **28 pruebas ejecutadas, 28 PASS**, 0 fallos, 2.082 s |
 
 ---
 
@@ -249,19 +258,19 @@ Todas las categorías se crean con `grupo_portal=administrativo`; `GET /api/v1/c
 
 | ID | Tipo | Referencia | Descripción | Impacto | Estado |
 |---|---|---|---|---|---|
-| BUG-QA-01 | Bug backend | backend #15 | `grupo_portal` asigna todas las categorías a `administrativo`; filtros `grados`/`admision` devuelven 0 | Alto: rompe pills y enlaces por grupo | Abierto |
+| BUG-QA-01 | Bug backend | backend #15 / PR #16 | `grupo_portal` asignaba todas las categorías a `administrativo`; filtros `grados`/`admision` devolvían 0 | Alto: rompía pills y enlaces por grupo | **Corregido en `dev` (`68da24c`) y verificado** |
 | BLOCK-01 | Bloqueo funcional | frontend #14 | Home del Portal Ciudadano no implementada | QA de home/KPIs bloqueado | Abierto |
 | BLOCK-02 | Bloqueo funcional | frontend #15 | Catálogo, filtros y paginación no implementados | QA de catálogo/UI bloqueado | Abierto |
 | BLOCK-03 | Bloqueo funcional | frontend #16 | Ficha de detalle no implementada | QA de detalle/404 bloqueado | Abierto |
 | BLOCK-04 | Bloqueo funcional | frontend #17 | Navegación, ayuda y enlaces no implementados | QA de navegación bloqueado | Abierto |
 
-**Nota:** no se crearon issues de “bug” duplicados para la ausencia de frontend porque ya existen los issues de dependencia #14–#17. El defecto real encontrado en backend se registró como backend #15 con reproducción y evidencia.
+**Nota:** no se crearon issues de “bug” duplicados para la ausencia de frontend porque ya existen los issues de dependencia #14–#17. El defecto real encontrado en backend se registró como backend #15, fue corregido con el PR #16 y se re-verificó con base resembrada sobre `origin/dev` (`68da24c`).
 
 ---
 
 ## 9. Conclusión y acciones pendientes
 
-1. **Backend/API:** aprobado en integridad CSV↔API y en ejecución técnica (58/58 HTTP, 28/28 Django), condicionado a resolver backend #15 antes del cierre del Sprint 2.
+1. **Backend/API:** aprobado en integridad CSV↔API y en ejecución técnica (58/58 HTTP, 28/28 Django). El bug backend #15 está corregido en `dev` (`68da24c`) y los cinco filtros `grupo_portal` devuelven los conteos esperados.
 2. **Frontend:** no evaluable; requiere completar e integrar #14, #15, #16 y #17 en la rama de QA.
 3. **Responsive/cross-browser:** no evaluable hasta que exista la UI; ejecutar RESP-01..03 y CB-01..03 y adjuntar evidencia (capturas o resultados) en una actualización de este documento.
 4. **Re-ejecución obligatoria:** cuando se desbloqueen los puntos anteriores, repetir la matriz de 15 registros con la columna UI marcada PASS/FAIL real y eliminar el estado BLOQUEADO.
