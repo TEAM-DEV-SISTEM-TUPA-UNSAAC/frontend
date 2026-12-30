@@ -1,149 +1,82 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, User, Menu, X, Landmark } from "lucide-react";
+import { Search, Menu, X, Landmark } from "lucide-react";
 import styles from "./Navbar.module.css";
+
+const navLinks = [
+  { label: "Inicio", href: "/" },
+  { label: "Catálogo TUPA", href: "/catalogo" },
+  { label: "Categorías", href: "/#categorias" },
+  { label: "Ayuda y orientación", href: "/ayuda" },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Do not render public header in admin/login views
   if (pathname?.startsWith("/login") || pathname?.startsWith("/dashboard")) {
     return null;
   }
 
-  const isActive = (path: string) => {
-    if (path === "/" && pathname === "/") return true;
-    if (path !== "/" && pathname?.startsWith(path)) return true;
-    return false;
-  };
-
-  const navLinks = [
-    { label: "Inicio", href: "/" },
-    { label: "Catálogo TUPA", href: "/catalogo" },
-    { label: "Categorías", href: "/catalogo#categorias" },
-    { label: "Mis Solicitudes", href: "/solicitudes" },
-    { label: "Ayuda y Orientación", href: "/healp" },
-  ];
+  const links = navLinks.map(({ label, href }) => {
+    const active = pathname === href || (href !== "/" && pathname?.startsWith(`${href}/`));
+    return (
+      <li key={href} className={styles.navItem}>
+        <Link href={href} aria-current={active ? "page" : undefined}
+          onClick={() => setMobileMenuOpen(false)}
+          className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}>
+          {label}
+        </Link>
+      </li>
+    );
+  });
 
   return (
     <header className={styles.headerWrapper}>
-      {/* Top Banner Bar */}
       <div className={styles.topbar}>
         <div className={styles.topbarContainer}>
           <div className={styles.topbarLeft}>
-            <span className={styles.topbarDot} />
+            <span className={styles.topbarDot} aria-hidden="true" />
             <span>Portal de Transparencia y Servicios TUPA</span>
-            <span className={styles.separator}>•</span>
-            <span>Versión referencial 2024</span>
           </div>
-          <div className={styles.topbarRight}>
-            <Link href="/solicitudes" className={styles.topbarLink}>
-              Mesa de Partes Virtual
-            </Link>
-            <span className={styles.separator}>•</span>
-            <Link href="/login" className={styles.topbarLink}>
-              Portal Administrativo (Login)
-            </Link>
-          </div>
+          <Link href="/ayuda#orientacion" className={styles.topbarLink}>Orientación al usuario</Link>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <nav className={styles.navbar}>
+      <nav className={styles.navbar} aria-label="Navegación principal">
         <div className={styles.navContainer}>
-          {/* Logo & Brand */}
-          <Link href="/" className={styles.brand}>
-            <div className={styles.brandLogoBox} title="UNSAAC TUPA">
-              <Landmark size={20} strokeWidth={2.2} />
-            </div>
-            <div className={styles.brandText}>
+          <Link href="/" className={styles.brand} onClick={() => setMobileMenuOpen(false)}>
+            <span className={styles.brandLogoBox}>
+              <Landmark size={20} strokeWidth={2.2} aria-hidden="true" />
+            </span>
+            <span className={styles.brandText}>
               <span className={styles.brandTitle}>UNSAAC</span>
               <span className={styles.brandSubtitle}>PORTAL TUPA DIGITAL</span>
-            </div>
+            </span>
           </Link>
 
-          {/* Navigation Links (Desktop) */}
-          <ul className={styles.navMenu}>
-            {navLinks.map((link) => (
-              <li key={link.href} className={styles.navItem}>
-                <Link
-                  href={link.href}
-                  className={`${styles.navLink} ${
-                    isActive(link.href) ? styles.navLinkActive : ""
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ul className={styles.navMenu}>{links}</ul>
 
-          {/* Action Buttons */}
           <div className={styles.navActions}>
-            <Link
-              href="/catalogo"
-              className={styles.iconBtn}
-              title="Buscar en catálogo"
-              aria-label="Buscar"
-            >
-              <Search size={18} />
+            <Link href="/catalogo" className={styles.iconBtn} aria-label="Buscar en el catálogo"
+              onClick={() => setMobileMenuOpen(false)}>
+              <Search size={18} aria-hidden="true" />
             </Link>
-
-            <Link
-              href="/login"
-              className={styles.userBtn}
-              title="Acceso al Sistema / Iniciar Sesión"
-              aria-label="Usuario"
-            >
-              <User size={18} />
-            </Link>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              className={styles.mobileToggle}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Abrir menú"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            <button type="button" className={styles.mobileToggle}
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-expanded={mobileMenuOpen} aria-controls="menu-movil"
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}>
+              {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Dropdown */}
-        {mobileMenuOpen && (
-          <div className={styles.mobileMenuOpen}>
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`${styles.navLink} ${
-                  isActive(link.href) ? styles.navLinkActive : ""
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/solicitudes"
-              onClick={() => setMobileMenuOpen(false)}
-              className={styles.navLink}
-            >
-              Mesa de Partes Virtual
-            </Link>
-            <Link
-              href="/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className={styles.navLink}
-            >
-              Portal Administrativo (Login)
-            </Link>
-          </div>
-        )}
+        <ul id="menu-movil" className={mobileMenuOpen ? styles.mobileMenuOpen : styles.mobileMenuHidden}>
+          {links}
+        </ul>
       </nav>
     </header>
   );

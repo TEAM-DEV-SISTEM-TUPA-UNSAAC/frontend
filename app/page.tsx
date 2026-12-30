@@ -1,69 +1,193 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import {
+  ArrowRight, BookOpen, Briefcase, Clock, FileCheck, FileText, GraduationCap,
+  LayoutGrid, ListChecks, Search, Smartphone, UserRound, Wallet,
+} from "lucide-react";
+import ProcedimientoCard from "@/components/Catalogo/ProcedimientoCard";
+import { getCatalogoKPIs } from "@/lib/api";
+import type { GrupoPortalConCategorias } from "@/types/catalogo";
+import styles from "./home.module.css";
+
+const numberFormat = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 2 });
+
+const groupIcons = {
+  admision: UserRound,
+  grados: GraduationCap,
+  certificados: FileCheck,
+  posgrado: BookOpen,
+  administrativo: Briefcase,
+};
+
+const steps = [
+  {
+    icon: ListChecks,
+    title: "Consulta y reúne los requisitos",
+    text: "Busca tu trámite en el catálogo y revisa los documentos solicitados.",
+  },
+  {
+    icon: Wallet,
+    title: "Revisa la tasa",
+    text: "Si hay un pago, verifica el monto y las indicaciones en la ficha del trámite.",
+  },
+  {
+    icon: FileText,
+    title: "Presenta tu solicitud",
+    text: "Consulta los canales habilitados y la sede donde puedes presentar tus documentos.",
+  },
+];
+
+function groupHref(slug: string) {
+  return `/catalogo?${new URLSearchParams({ grupo_portal: slug })}`;
+}
+
+function Hero({ groups = [] }: { groups?: GrupoPortalConCategorias[] }) {
+  return (
+    <section className={styles.hero}>
+      <div className={styles.heroContent}>
+        <h1>Texto Único de Procedimientos Administrativos (TUPA)</h1>
+        <p>
+          Consulta los requisitos, las tasas, los plazos y los canales de atención
+          de la Universidad Nacional de San Antonio Abad del Cusco.
+        </p>
+
+        <form action="/catalogo" method="get" role="search" aria-label="Buscar en el catálogo"
+          className={styles.search}>
+          <div className={styles.searchField}>
+            <Search size={20} aria-hidden="true" />
+            <input type="search" name="q" aria-label="Nombre o código del trámite"
+              placeholder="Nombre o código del trámite" />
+          </div>
+          <button type="submit">
+            Buscar en el catálogo <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </form>
+
+        {groups.length > 0 && (
+          <ul className={styles.suggestions} aria-label="Búsquedas sugeridas">
+            {groups.slice(0, 4).map((group) => (
+              <li key={group.slug}>
+                <Link href={groupHref(group.slug)}>{group.nombre}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+async function HomeContent() {
+  const kpis = await getCatalogoKPIs().catch(() => null);
+
+  if (!kpis) {
+    return (
+      <>
+        <Hero />
+        <section id="categorias" className={styles.section} aria-labelledby="categorias-titulo">
+          <h2 id="categorias-titulo">Categorías principales</h2>
+          <p className={styles.notice} role="status">
+            Por el momento no se pueden cargar los indicadores, las categorías ni los trámites destacados.
+          </p>
+          <Link className={styles.textLink} href="/catalogo">Explorar el catálogo</Link>
+        </section>
+      </>
+    );
+  }
+
+  const groups = kpis.categorias_principales;
+  const frequent = kpis.procedimientos_frecuentes;
+  const indicators = [
+    { label: "Total de procedimientos", value: kpis.total_procedimientos, icon: LayoutGrid },
+    { label: "Trámites digitales", value: kpis.canal_virtual_count, icon: Smartphone },
+    { label: "Trámites gratuitos", value: kpis.gratuitos_count, icon: Wallet },
+    { label: "Plazo promedio", value: kpis.plazo_promedio_dias, icon: Clock, unit: "días hábiles" },
+  ];
+
+  return (
+    <>
+      <Hero groups={groups} />
+      <dl className={styles.indicators} aria-label="Indicadores del TUPA">
+        {indicators.map(({ label, value, icon: Icon, unit }) => (
+          <div key={label} className={styles.indicator}>
+            <dt>{label}</dt>
+            <dd>
+              <strong>{numberFormat.format(value)}</strong>
+              {unit && <span>{unit}</span>}
+            </dd>
+            <Icon size={19} aria-hidden="true" />
+          </div>
+        ))}
+      </dl>
+
+      <section id="categorias" className={styles.section} aria-labelledby="categorias-titulo">
+        <div className={styles.sectionHeading}>
+          <h2 id="categorias-titulo">Categorías principales</h2>
+          <Link className={styles.textLink} href="/catalogo">
+            Explorar el catálogo <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        {groups.length === 0 ? (
+          <p className={styles.notice}>Aún no hay categorías con trámites publicados.</p>
+        ) : (
+          <ul className={styles.categories}>
+            {groups.map((group) => {
+              const Icon = groupIcons[group.slug] ?? LayoutGrid;
+              return (
+                <li key={group.slug}>
+                  <Link href={groupHref(group.slug)} className={styles.category}>
+                    <span className={styles.categoryIcon}><Icon size={21} aria-hidden="true" /></span>
+                    <h3>{group.nombre}</h3>
+                    <span className={styles.categoryCount}>
+                      {numberFormat.format(group.count)} {group.count === 1 ? "procedimiento" : "procedimientos"}
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <section className={styles.section} aria-labelledby="frecuentes-titulo">
+        <h2 id="frecuentes-titulo">Procedimientos frecuentes</h2>
+        {frequent.length === 0 ? (
+          <p className={styles.notice}>Aún no hay trámites destacados.</p>
+        ) : (
+          <div className={styles.frequent}>
+            {frequent.map((item) => (
+              <ProcedimientoCard key={item.codigo} procedimiento={item} detalle />
+            ))}
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className={styles.container}>
+      <Suspense fallback={<><Hero /><p className={styles.notice} role="status">Cargando datos del TUPA…</p></>}>
+        <HomeContent />
+      </Suspense>
+
+      <section className={styles.guide} aria-labelledby="guia-titulo">
+        <h2 id="guia-titulo">¿Cómo tramitar una solicitud en la UNSAAC?</h2>
+        <ol>
+          {steps.map(({ icon: Icon, title, text }) => (
+            <li key={title}>
+              <Icon size={22} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <Link href="/ayuda" className={styles.textLink}>
+          Ayuda y orientación <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </section>
     </div>
   );
 }

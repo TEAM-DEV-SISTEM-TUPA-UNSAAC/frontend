@@ -11,8 +11,8 @@ const DEFAULT_API_BASE_URL = "http://localhost:8000/api/v1";
 const DEFAULT_TIMEOUT_MS = 10000;
 
 export function getApiBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
-  const base = configured && configured.length > 0 ? configured : DEFAULT_API_BASE_URL;
+  const internal = typeof window === "undefined" ? process.env.CATALOGO_API_INTERNAL_URL?.trim() : undefined;
+  const base = internal || process.env.NEXT_PUBLIC_API_URL?.trim() || DEFAULT_API_BASE_URL;
   return base.replace(/\/+$/, "");
 }
 
@@ -84,10 +84,11 @@ function buildQueryString(params: CatalogoQueryParams): string {
 interface FetchOptions {
   signal?: AbortSignal;
   timeoutMs?: number;
+  cache?: RequestCache;
 }
 
 async function apiFetch<T>(path: string, options: FetchOptions = {}): Promise<T> {
-  const { signal: externalSignal, timeoutMs = DEFAULT_TIMEOUT_MS } = options;
+  const { signal: externalSignal, timeoutMs = DEFAULT_TIMEOUT_MS, cache } = options;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -103,6 +104,7 @@ async function apiFetch<T>(path: string, options: FetchOptions = {}): Promise<T>
   try {
     const response = await fetch(`${getApiBaseUrl()}${path}`, {
       method: "GET",
+      cache,
       headers: {
         Accept: "application/json",
       },
@@ -167,7 +169,7 @@ export async function getProcedimientoByCodigo(
 }
 
 export async function getCatalogoKPIs(options: FetchOptions = {}): Promise<CatalogoKPIs> {
-  return apiFetch<CatalogoKPIs>("/catalogo/kpis/", options);
+  return apiFetch<CatalogoKPIs>("/catalogo/kpis/", { ...options, cache: "no-store" });
 }
 
 export async function getCatalogoFiltros(

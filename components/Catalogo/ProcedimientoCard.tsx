@@ -15,9 +15,10 @@ import styles from "./ProcedimientoCard.module.css";
 
 interface ProcedimientoCardProps {
   procedimiento: ProcedimientoResumen;
+  detalle?: boolean;
 }
 
-export default function ProcedimientoCard({ procedimiento }: ProcedimientoCardProps) {
+export default function ProcedimientoCard({ procedimiento, detalle = false }: ProcedimientoCardProps) {
   const router = useRouter();
   const detailHref = `/catalogo/${encodeURIComponent(procedimiento.codigo)}`;
   const esVirtual = procedimiento.canal_virtual;
@@ -78,14 +79,14 @@ export default function ProcedimientoCard({ procedimiento }: ProcedimientoCardPr
           <span className={styles.metaItem}>{requisitosTexto}</span>
         </div>
 
-        {esVirtual ? (
+        {esVirtual && !detalle ? (
           <Link href={detailHref} className={styles.ctaPrimary}>
             <span>Iniciar Trámite Virtual</span>
             <ArrowUpRight size={16} strokeWidth={2.2} />
           </Link>
         ) : (
           <Link href={detailHref} className={styles.ctaSecondary}>
-            <span>Ver Requisitos y Pasos</span>
+            <span>{detalle ? "Ver ficha del trámite" : "Ver Requisitos y Pasos"}</span>
           </Link>
         )}
       </div>
