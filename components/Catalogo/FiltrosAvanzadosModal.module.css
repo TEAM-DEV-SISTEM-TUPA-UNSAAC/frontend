@@ -1,0 +1,345 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 960px;
+  max-height: 90vh;
+  background-color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mobileHandle {
+  display: none;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 1.75rem 1.15rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.closeBtn:hover {
+  background-color: #eff6ff;
+}
+
+/* --- DESKTOP 3 COLUMNS --- */
+.desktopBody {
+  padding: 1.35rem 1.75rem;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.groupCard {
+  background-color: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.groupTitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.scrollableList {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.checkboxLabel,
+.radioLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+  color: #334155;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.checkboxLabel input[type="checkbox"],
+.radioLabel input[type="radio"] {
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+  accent-color: #1d4ed8;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.optionText {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.optionCount {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #64748b;
+  background-color: #e2e8f0;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+}
+
+.inlineZap {
+  color: #d97706;
+}
+
+.emptyHelper {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* --- MOBILE BOTTOM SHEET (oculto en desktop) --- */
+.mobileBody {
+  display: none;
+}
+
+/* --- FOOTER --- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid #f1f5f9;
+  background-color: #ffffff;
+}
+
+.clearBtn {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+}
+
+.clearBtn:hover {
+  background-color: #eff6ff;
+}
+
+.applyBtn {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.65rem 1.35rem;
+  border-radius: 10px;
+  min-height: 44px;
+  transition: background-color 0.15s ease;
+}
+
+.applyBtn:hover {
+  background-color: #1e40af;
+}
+
+/* --- RESPONSIVE: BOTTOM SHEET <= 768px (390px target) --- */
+@media (max-width: 768px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: 100%;
+    max-height: 88vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .mobileHandle {
+    display: block;
+    width: 44px;
+    height: 4px;
+    background-color: #cbd5e1;
+    border-radius: 999px;
+    margin: 0.65rem auto 0;
+  }
+
+  .header {
+    padding: 0.9rem 1.15rem 0.85rem;
+  }
+
+  .title {
+    font-size: 1.12rem;
+  }
+
+  .closeText {
+    display: none;
+  }
+
+  .closeBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    background-color: #eff6ff;
+    border-color: #dbeafe;
+  }
+
+  .desktopBody {
+    display: none;
+  }
+
+  .mobileBody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .mobileModalityCard {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .mobileSectionEyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+
+  .accordionGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .accordionItem {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #ffffff;
+    overflow: hidden;
+  }
+
+  .accordionTrigger {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .accordionTitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .accordionRight {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .accordionSummary {
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+
+  .chevron {
+    color: #64748b;
+    transition: transform 0.2s ease;
+  }
+
+  .chevronOpen {
+    transform: rotate(180deg);
+  }
+
+  .accordionContent {
+    padding: 0.25rem 1rem 0.95rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer {
+    padding: 0.85rem 1.15rem;
+    gap: 0.75rem;
+  }
+
+  .clearBtn {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    min-height: 46px;
+    text-align: center;
+  }
+
+  .applyBtn {
+    flex: 1.2;
+    min-height: 46px;
+  }
+}
