@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, X, Zap } from "lucide-react";
 import type {
   CatalogoFiltrosState,
@@ -54,14 +54,47 @@ function FiltrosAvanzadosModalContent({
 }: FiltrosAvanzadosModalProps) {
   const [draft, setDraft] = useState<CatalogoFiltrosState>(() => filtros);
   const [openSection, setOpenSection] = useState<AccordionSection | null>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+
+    const getFocusableElements = () => {
+      const container = sheetRef.current;
+      if (!container) return [];
+      return Array.from(
+        container.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+    };
+
+    requestAnimationFrame(() => {
+      const focusables = getFocusableElements();
+      (focusables[0] ?? sheetRef.current)?.focus();
+    });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusables = getFocusableElements();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -69,6 +102,7 @@ function FiltrosAvanzadosModalContent({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
     };
   }, [onClose]);
 
@@ -160,7 +194,7 @@ function FiltrosAvanzadosModalContent({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className={styles.sheet}>
+      <div ref={sheetRef} tabIndex={-1} className={styles.sheet}>
         <div className={styles.mobileHandle} aria-hidden="true" />
 
         <div className={styles.header}>
@@ -179,7 +213,7 @@ function FiltrosAvanzadosModalContent({
             aria-label="Cerrar filtros avanzados"
           >
             <span className={styles.closeText}>Cerrar</span>
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 

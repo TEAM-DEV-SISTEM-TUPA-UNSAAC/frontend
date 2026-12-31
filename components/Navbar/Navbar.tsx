@@ -50,6 +50,8 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const userTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!userMenuOpen) return;
@@ -61,6 +63,7 @@ export default function Navbar() {
     function handleKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setUserMenuOpen(false);
+        userTriggerRef.current?.focus();
       }
     }
     document.addEventListener("mousedown", handleOutside);
@@ -70,6 +73,20 @@ export default function Navbar() {
       document.removeEventListener("keydown", handleKey);
     };
   }, [userMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        mobileToggleRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [mobileMenuOpen]);
 
   if (pathname?.startsWith("/login") || pathname?.startsWith("/dashboard")) {
     return null;
@@ -157,6 +174,7 @@ export default function Navbar() {
             ) : isAuthenticated && user ? (
               <div className={styles.userMenuWrap} ref={userMenuRef}>
                 <button
+                  ref={userTriggerRef}
                   type="button"
                   className={styles.userTrigger}
                   aria-expanded={userMenuOpen}
@@ -230,6 +248,7 @@ export default function Navbar() {
             )}
 
             <button
+              ref={mobileToggleRef}
               type="button"
               className={styles.mobileToggle}
               onClick={() => setMobileMenuOpen((open) => !open)}

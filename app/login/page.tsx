@@ -4,7 +4,7 @@ import LoginDual from "./LoginDual";
 import styles from "./login.module.css";
 
 export const metadata: Metadata = {
-  title: "Iniciar Sesión — Portal TUPA UNSAAC",
+  title: "Iniciar Sesión",
   description:
     "Acceso seguro para ciudadanos, estudiantes y personal administrativo al Portal TUPA Digital de la UNSAAC, además de consulta rápida de expedientes.",
 };

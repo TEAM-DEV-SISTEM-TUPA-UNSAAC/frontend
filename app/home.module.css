@@ -1,4 +1,5 @@
 .container {
+  width: 100%;
   max-width: 1296px;
   margin-inline: auto;
   padding: 36px 24px 0;
@@ -301,6 +302,41 @@
 
 .notice {
   margin-top: 16px;
+}
+
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 98px;
+}
+
+.skeletonLine,
+.skeletonValue {
+  display: block;
+  border-radius: 6px;
+  background: #e2e8f0;
+  animation: homePulse 1.4s ease-in-out infinite;
+}
+
+.skeletonLine {
+  width: 68%;
+  height: 12px;
+}
+
+.skeletonValue {
+  width: 44%;
+  height: 28px;
+}
+
+@keyframes homePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
 
 @media (max-width: 1050px) {

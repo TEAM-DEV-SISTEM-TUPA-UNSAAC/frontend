@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight, Check, ChevronRight, CircleAlert, Clock, Download, Inbox, Pencil, RotateCw, X,
 } from "lucide-react";
+import { ApiError } from "@/lib/api";
 import styles from "./bandeja.module.css";
 
 const estados = {
@@ -33,7 +34,7 @@ interface BandejaSolicitudesProps {
 
 type Resultado =
   | { tipo: "cargando" }
-  | { tipo: "error" }
+  | { tipo: "error"; mensaje: string }
   | { tipo: "listo"; solicitudes: readonly SolicitudBandeja[] };
 
 const formatoFecha = new Intl.DateTimeFormat("es-PE", {
@@ -183,8 +184,14 @@ export default function BandejaSolicitudes({ getMisSolicitudes, descargarCargo }
       try {
         const solicitudes = await getMisSolicitudes(actual.signal);
         if (!actual.signal.aborted) setResultado({ tipo: "listo", solicitudes });
-      } catch {
-        if (!actual.signal.aborted) setResultado({ tipo: "error" });
+      } catch (error: unknown) {
+        if (!actual.signal.aborted) {
+          const mensaje =
+            error instanceof ApiError
+              ? error.message
+              : "Verifica tu conexión e inténtalo nuevamente.";
+          setResultado({ tipo: "error", mensaje });
+        }
       } finally {
         consulta = null;
       }
@@ -218,9 +225,10 @@ export default function BandejaSolicitudes({ getMisSolicitudes, descargarCargo }
 
       {resultado.tipo === "cargando" && <CargandoSolicitudes />}
       {resultado.tipo === "error" && (
-        <section className={styles.mensaje}>
+        <section className={styles.mensaje} role="alert">
           <div className={styles.iconoMensaje}><CircleAlert size={28} aria-hidden="true" /></div>
-          <h2 role="alert">No pudimos cargar tus solicitudes</h2>
+          <h2>No pudimos cargar tus solicitudes</h2>
+          <p>{resultado.mensaje}</p>
           <button type="button" className={styles.botonPrimario} onClick={() => {
             setResultado({ tipo: "cargando" });
             setIntento((anterior) => anterior + 1);

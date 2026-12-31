@@ -38,6 +38,7 @@ import CargoImprimible from "@/components/Solicitudes/CargoImprimible";
 import VisorDocumentoModal from "@/components/Solicitudes/VisorDocumentoModal";
 import type { FuenteDocumentoModal } from "@/components/Solicitudes/VisorDocumentoModal";
 import { ApiError, getProcedimientoByCodigo } from "@/lib/api";
+import { subscribeAuthChange } from "@/lib/auth";
 import {
   descargarDocumentoExpediente,
   getExpedienteDetalle,
@@ -105,7 +106,7 @@ export default function SeguimientoExpediente({ codigo }: SeguimientoExpedienteP
 
   const originActual = useSyncExternalStore(sinSuscripcion, getClientOrigin, getServerOrigin);
   const tieneSesion = useSyncExternalStore(
-    sinSuscripcion,
+    subscribeAuthChange,
     getClientTieneSesion,
     getServerTieneSesion
   );

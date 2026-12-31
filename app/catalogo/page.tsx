@@ -7,7 +7,7 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
-  Download,
+  FileText,
   Home,
   Info,
   Plus,
@@ -260,7 +260,6 @@ function CatalogoContent() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [pageOutOfRange, setPageOutOfRange] = useState(false);
   const [retryCounter, setRetryCounter] = useState(0);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const resultsTopRef = useRef<HTMLDivElement | null>(null);
 
@@ -386,11 +385,6 @@ function CatalogoContent() {
     }
     updateFiltros({ ...filtros, page: nextPage });
     resultsTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const handleDownloadPdf = () => {
-    setToastMessage("El compendio oficial TUPA en PDF estará disponible próximamente.");
-    setTimeout(() => setToastMessage(null), 3200);
   };
 
   // Chips removibles para filtros avanzados activos
@@ -599,17 +593,17 @@ function CatalogoContent() {
       <header className={styles.headerSection}>
         <nav className={styles.breadcrumbs} aria-label="Ruta de navegación">
           <Link href="/" className={styles.breadcrumbLink}>
-            <Home size={13} />
+            <Home size={13} aria-hidden="true" />
             <span>Inicio</span>
           </Link>
-          <ChevronRight size={13} />
-          <span className={styles.breadcrumbActive}>Catálogo TUPA</span>
+          <ChevronRight size={13} aria-hidden="true" />
+          <span className={styles.breadcrumbActive} aria-current="page">Catálogo TUPA</span>
         </nav>
 
         <div className={styles.badgeRow}>
           <span className={styles.badgeVigente}>COMPENDIO VIGENTE</span>
           <span className={styles.badgeActualizado}>
-            <span className={styles.blueBullet} />
+            <span className={styles.blueBullet} aria-hidden="true" />
             Actualizado con R.U. N° 0842-2024-UNSAAC
           </span>
         </div>
@@ -624,14 +618,10 @@ function CatalogoContent() {
             </p>
           </div>
 
-          <button
-            type="button"
-            className={styles.downloadPdfBtn}
-            onClick={handleDownloadPdf}
-          >
-            <Download size={16} />
-            <span>Descargar TUPA Completo (PDF)</span>
-          </button>
+          <Link href="/ayuda#normativa" className={styles.downloadPdfBtn}>
+            <FileText size={16} aria-hidden="true" />
+            <span>Normativa del Compendio TUPA</span>
+          </Link>
         </div>
       </header>
 
@@ -659,7 +649,7 @@ function CatalogoContent() {
               }}
               aria-label="Limpiar búsqueda"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -669,6 +659,7 @@ function CatalogoContent() {
           <div className={styles.pillsList} role="group" aria-label="Filtros rápidos">
             <button
               type="button"
+              aria-pressed={isTodosActive}
               className={`${styles.pill} ${isTodosActive ? styles.pillActive : ""}`}
               onClick={handleClearAll}
             >
@@ -676,17 +667,20 @@ function CatalogoContent() {
             </button>
             <button
               type="button"
+              aria-pressed={isVirtualPillActive}
               className={`${styles.pill} ${isVirtualPillActive ? styles.pillActive : ""}`}
               onClick={handleToggleVirtualPill}
             >
               <span>Trámites Virtuales</span>
               <Zap
                 size={13}
+                aria-hidden="true"
                 className={isVirtualPillActive ? styles.pillZapActive : styles.pillZap}
               />
             </button>
             <button
               type="button"
+              aria-pressed={isGratuitoPillActive}
               className={`${styles.pill} ${isGratuitoPillActive ? styles.pillActive : ""}`}
               onClick={handleToggleGratuitoPill}
             >
@@ -694,6 +688,7 @@ function CatalogoContent() {
             </button>
             <button
               type="button"
+              aria-pressed={isGradosPillActive}
               className={`${styles.pill} ${isGradosPillActive ? styles.pillActive : ""}`}
               onClick={() => handleToggleGrupoPill("grados")}
             >
@@ -701,6 +696,7 @@ function CatalogoContent() {
             </button>
             <button
               type="button"
+              aria-pressed={isAdmisionPillActive}
               className={`${styles.pill} ${isAdmisionPillActive ? styles.pillActive : ""}`}
               onClick={() => handleToggleGrupoPill("admision")}
             >
@@ -719,7 +715,7 @@ function CatalogoContent() {
             {activeFilterCount > 0 ? (
               <span className={styles.filterCountBadge}>{activeFilterCount}</span>
             ) : (
-              <Plus size={15} />
+              <Plus size={15} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -734,7 +730,7 @@ function CatalogoContent() {
             className={styles.mobileFiltersBtn}
             onClick={() => setIsModalOpen(true)}
           >
-            <SlidersHorizontal size={15} />
+            <SlidersHorizontal size={15} aria-hidden="true" />
             <span>Filtros</span>
             {activeFilterCount > 0 && (
               <span className={styles.filterCountBadge}>{activeFilterCount}</span>
@@ -752,10 +748,10 @@ function CatalogoContent() {
                   type="button"
                   className={styles.activeChip}
                   onClick={chip.onRemove}
-                  title="Quitar filtro"
+                  aria-label={`Quitar filtro: ${chip.label}`}
                 >
                   <span>{chip.label}</span>
-                  <X size={13} />
+                  <X size={13} aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -959,13 +955,6 @@ function CatalogoContent() {
         onApply={updateFiltros}
         onClearAll={handleClearAll}
       />
-
-      {/* Toast discreto */}
-      {toastMessage && (
-        <div className={styles.toast} role="status" aria-live="polite">
-          {toastMessage}
-        </div>
-      )}
     </div>
   );
 }
