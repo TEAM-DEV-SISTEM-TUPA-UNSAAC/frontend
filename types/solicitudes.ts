@@ -129,6 +129,13 @@ export interface ConsultaRapidaSeguimiento {
   timeline: EtapaTimeline[];
 }
 
+export interface MisSolicitudesQueryParams {
+  grupo?: "en_curso" | "historial";
+  estado?: EstadoExpediente;
+  page?: number;
+  page_size?: number;
+}
+
 export interface DocumentoDescargado {
   blob: Blob;
   contentType: string;
