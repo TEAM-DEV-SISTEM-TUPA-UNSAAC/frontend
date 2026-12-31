@@ -40,6 +40,12 @@
   box-shadow: 0 0 6px var(--accent-sky);
 }
 
+.topbarLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
 .topbarLink {
   color: #cbd5e1;
   text-decoration: none;
@@ -182,6 +188,231 @@
   border-color: #cbd5e1;
 }
 
+.sessionSkeleton {
+  width: 118px;
+  height: 36px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #0b192c;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.loginBtn:hover {
+  background: #1d4ed8;
+}
+
+.userMenuWrap {
+  position: relative;
+}
+
+.userTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 3px 11px 3px 4px;
+  border-radius: 999px;
+  border: 1px solid #dbe4f0;
+  background: #f8fafc;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.userTrigger:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.userAvatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0b192c;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.userName {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  border-radius: 14px;
+  border: 1px solid #dbe4f0;
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  padding: 8px;
+  z-index: 120;
+}
+
+.userDropdownHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid #edf2f7;
+  margin-bottom: 6px;
+}
+
+.userDropdownHead strong {
+  font-size: 0.87rem;
+  font-weight: 800;
+  color: #0b192c;
+}
+
+.userDropdownHead span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.userDropdownHead small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.dropdownItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.dropdownItem:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: #edf2f7;
+  margin: 6px 0;
+}
+
+.dropdownDanger {
+  color: #b91c1c;
+}
+
+.dropdownDanger:hover {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.mobileSessionItem {
+  padding-top: 8px;
+  border-top: 1px solid #edf2f7;
+}
+
+.mobileLoginBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 10px;
+  background: #0b192c;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mobileUserBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.mobileUserHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileUserHead strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #0b192c;
+}
+
+.mobileUserHead span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: #1d4ed8;
+}
+
+.mobileUserActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobileActionLink,
+.mobileLogoutBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mobileActionLink {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.mobileLogoutBtn {
+  border: 1px solid #fecaca;
+  background: #ffffff;
+  color: #b91c1c;
+}
+
 .mobileToggle {
   display: none;
   width: 38px;
@@ -199,12 +430,18 @@
 }
 
 /* --- MOBILE RESPONSIVE --- */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .topbar {
     display: none;
   }
 
   .navMenu {
+    display: none;
+  }
+
+  .loginBtn,
+  .userMenuWrap,
+  .sessionSkeleton {
     display: none;
   }
 

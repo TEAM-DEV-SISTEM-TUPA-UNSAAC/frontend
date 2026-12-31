@@ -689,7 +689,7 @@ export default function DetalleProcedimiento({
             {renderCta()}
             {esVirtual ? (
               <p className="mt-2 text-center text-xs text-slate-500">
-                Se abre en una nueva pestaña
+                Requiere iniciar sesión ciudadana
               </p>
             ) : null}
           </div>

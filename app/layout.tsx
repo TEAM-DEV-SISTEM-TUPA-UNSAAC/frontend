@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -40,13 +41,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
-        <Suspense fallback={null}>
-          <Navbar />
-        </Suspense>
-        <main className="flex flex-1 flex-col">{children}</main>
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
+        <AuthProvider>
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
+          <main className="flex flex-1 flex-col">{children}</main>
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
+        </AuthProvider>
       </body>
     </html>
   );
