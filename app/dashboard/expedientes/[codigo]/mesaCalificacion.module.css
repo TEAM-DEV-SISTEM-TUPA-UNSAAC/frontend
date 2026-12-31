@@ -1,0 +1,1222 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 92px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  width: fit-content;
+  transition: color 0.15s ease;
+}
+
+.backLink:hover {
+  color: #1d4ed8;
+}
+
+/* ========================= Header ========================= */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(1.38rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: #0b192c;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.metaLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.metaBlue {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.metaDot {
+  color: #94a3b8;
+}
+
+.headerRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.headerButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btnZip {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnZip:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.btnZip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnConformesAll {
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnConformesAll:hover:not(:disabled) {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.btnConformesAll:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.folioCaption {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* ========================= Banners ========================= */
+
+.toastError {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.toastClose {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.toastClose:hover {
+  opacity: 1;
+}
+
+.resolvedBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.resolvedBannerRejected {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.resolvedBanner strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.resolvedBanner p {
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+/* ========================= Procedure Summary Card ========================= */
+
+.procCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.procInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.procKicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+
+.procTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0b192c;
+  line-height: 1.3;
+}
+
+.procMeta {
+  font-size: 0.82rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tasaCard {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  min-width: 195px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tasaLabel {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+
+.tasaAmount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0b192c;
+  line-height: 1.2;
+}
+
+.tasaVoucher {
+  font-size: 0.75rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.citizenNoteBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0c4a6e;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.citizenNoteBox strong {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 2px;
+}
+
+/* ========================= Workspace Grid (Normal vs Split-Screen 40/60) ========================= */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.workspaceSplit {
+  grid-template-columns: minmax(340px, 4fr) minmax(0, 6fr);
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ========================= Checklist Card ========================= */
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sectionTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0b192c;
+}
+
+.sectionSub {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.counterGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.conformesPill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.observadosPill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.docCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.docCardActive {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.docCardObservado {
+  border-color: #f59e0b;
+  background: #fffdf7;
+}
+
+.docCardNoCumple {
+  border-color: #f87171;
+  background: #fff7f7;
+}
+
+.docTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.docTopLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.docNumberBox {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #0b192c;
+  color: #ffffff;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.docNumberConforme {
+  background: #15803d;
+}
+
+.docNumberObservado {
+  background: #d97706;
+}
+
+.docNumberNoCumple {
+  background: #dc2626;
+}
+
+.docTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.docName {
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.fileLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #1d4ed8;
+  font-weight: 600;
+  text-align: left;
+  word-break: break-word;
+}
+
+.fileLinkBtn:hover {
+  text-decoration: underline;
+}
+
+.versionTag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  color: #0e7490;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.folioPill {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.savedObsBox {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.savedObsBoxDanger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.docActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.docActionsLeft,
+.docActionsRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btnConforme {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btnConforme:hover:not(:disabled) {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.btnConformeActive {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.btnPreview {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.btnPreview:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.btnPreviewActive {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.btnPreviewActive:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.btnObservar {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnObservar:hover:not(:disabled) {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.btnObservarOpen {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+/* Inline Observation Editor */
+.inlineObsForm {
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inlineObsModes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modeBtn {
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.modeBtnObsActive {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.modeBtnFailActive {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.inlineTextarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid #fcd34d;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.inlineTextarea:focus {
+  outline: none;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+}
+
+.inlineObsFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btnInlineCancel {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.btnInlineSave {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 0.79rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btnInlineSave:hover:not(:disabled) {
+  background: #92400e;
+}
+
+.inlineObsError {
+  font-size: 0.78rem;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ========================= Sidebar Cards (Administrado, Plazos, Trazabilidad) ========================= */
+
+.sideCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sideCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sideKicker {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.reniecBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.personRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.personAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #0b192c;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.personMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.personName {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0b192c;
+  line-height: 1.25;
+}
+
+.personDni {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.carreraBox {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.carreraBox span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.carreraBox strong {
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+
+.contactList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.81rem;
+  color: #334155;
+  word-break: break-word;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #2563eb;
+  transition: width 0.25s ease;
+}
+
+.progressFillWarn {
+  background: #d97706;
+}
+
+.progressFillDanger {
+  background: #dc2626;
+}
+
+.plazoStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.plazoStat {
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.plazoStat span {
+  font-size: 0.71rem;
+  color: #64748b;
+}
+
+.plazoStat strong {
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+
+.subsanacionAlert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.btnResetChecklist {
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.81rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btnResetChecklist:hover:not(:disabled) {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.btnResetChecklist:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================= Trazabilidad Card ========================= */
+
+.timelineList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.timelineDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #2563eb;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.timelineTitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.timelineDesc {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.timelineDate {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+/* ========================= Status Badges ========================= */
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badgeRegistrado {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.badgeCalificacion {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badgeObservado {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.badgeSubsanado {
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+.badgeAprobado {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.badgeRechazado {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* ========================= Sticky Action Bar ========================= */
+
+.stickyBar {
+  position: fixed;
+  bottom: 0;
+  left: 260px;
+  right: 0;
+  z-index: 35;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #cbd5e1;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+  padding: 12px 28px;
+}
+
+.stickyBarInner {
+  max-width: 1304px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stickyLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stickyTitle {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0b192c;
+}
+
+.stickyMeta {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.stickyActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btnDecisionObservar {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.15s ease;
+}
+
+.btnDecisionObservar:hover:not(:disabled) {
+  background: #fef3c7;
+}
+
+.btnDecisionRechazar {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.15s ease;
+}
+
+.btnDecisionRechazar:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.btnDecisionAprobar {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #0b192c;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.15s ease;
+}
+
+.btnDecisionAprobar:hover:not(:disabled) {
+  background: #1e3e62;
+}
+
+.btnDecisionObservar:disabled,
+.btnDecisionRechazar:disabled,
+.btnDecisionAprobar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ========================= Loading / Error States ========================= */
+
+.stateCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 46px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.stateCard h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stateCard p {
+  font-size: 0.86rem;
+  color: #64748b;
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+.emptyDocs {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 32px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fallback {
+  min-height: 45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.94rem;
+}
+
+@media (max-width: 1024px) {
+  .workspace,
+  .workspaceSplit {
+    grid-template-columns: 1fr;
+  }
+
+  .stickyBar {
+    left: 0;
+    padding: 12px 16px;
+  }
+
+  .headerRight {
+    align-items: flex-start;
+  }
+
+  .headerButtons {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .stickyActions {
+    width: 100%;
+  }
+
+  .btnDecisionObservar,
+  .btnDecisionRechazar,
+  .btnDecisionAprobar {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px;
+  }
+}
