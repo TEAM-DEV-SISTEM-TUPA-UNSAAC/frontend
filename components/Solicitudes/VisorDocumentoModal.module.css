@@ -1,0 +1,209 @@
+.dialog {
+  margin: auto;
+  width: min(960px, calc(100vw - 24px));
+  height: min(86vh, 820px);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 0;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: rgba(11, 25, 44, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.tituloGrupo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.iconoDoc {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+
+.textoGrupo {
+  min-width: 0;
+}
+
+.textoGrupo h2 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.textoGrupo p {
+  font-size: 0.78rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btnPrimario,
+.btnSecundario,
+.btnCerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnPrimario {
+  padding: 0 12px;
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.btnPrimario:hover {
+  background: #1e40af;
+}
+
+.btnSecundario {
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.btnSecundario:hover {
+  background: #f1f5f9;
+}
+
+.btnCerrar {
+  width: 36px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+}
+
+.btnCerrar:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.cuerpo {
+  flex: 1;
+  min-height: 0;
+  background: #f1f5f9;
+  display: flex;
+}
+
+.iframePdf {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+.imagenWrap {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.imagenPreview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+}
+
+.estadoCentro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.spinner {
+  color: #1d4ed8;
+  animation: spin 1s linear infinite;
+}
+
+.iconoError {
+  color: #dc2626;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .dialog {
+    width: calc(100vw - 12px);
+    height: 92vh;
+    border-radius: 12px;
+  }
+
+  .cabecera {
+    padding: 12px;
+  }
+
+  .btnSecundario span,
+  .btnPrimario span {
+    display: none;
+  }
+
+  .btnSecundario,
+  .btnPrimario {
+    width: 36px;
+    padding: 0;
+  }
+}

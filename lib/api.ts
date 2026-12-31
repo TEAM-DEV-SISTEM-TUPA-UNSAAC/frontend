@@ -19,12 +19,19 @@ export function getApiBaseUrl(): string {
 export class ApiError extends Error {
   status: number;
   detail: string;
+  fieldErrors?: Record<string, string[]>;
 
-  constructor(status: number, message: string, detail?: string) {
+  constructor(
+    status: number,
+    message: string,
+    detail?: string,
+    fieldErrors?: Record<string, string[]>
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.detail = detail ?? message;
+    this.fieldErrors = fieldErrors;
   }
 }
 
