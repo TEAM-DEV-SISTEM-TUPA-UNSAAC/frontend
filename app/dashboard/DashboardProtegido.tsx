@@ -121,9 +121,14 @@ function DashboardContenido() {
               estadísticos se habilitarán en el siguiente sprint.
             </p>
             <div className={styles.quickLinks}>
+              <Link href="/dashboard/catalogo" className={styles.quickLink}>
+                <LayoutDashboard size={16} aria-hidden="true" />
+                <span>Gestión del Catálogo TUPA (Editor normativo)</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
               <Link href="/catalogo" className={styles.quickLink}>
                 <FileText size={16} aria-hidden="true" />
-                <span>Explorar Catálogo TUPA (115 trámites)</span>
+                <span>Explorar Catálogo Público TUPA (115 trámites)</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link href="/solicitudes" className={styles.quickLink}>
