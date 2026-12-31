@@ -121,6 +121,11 @@ function DashboardContenido() {
               estadísticos se habilitarán en el siguiente sprint.
             </p>
             <div className={styles.quickLinks}>
+              <Link href="/dashboard/presencial" className={styles.quickLink}>
+                <FileText size={16} aria-hidden="true" />
+                <span>Registro Manual / Presencial (Ventanilla y Ticket 80 mm)</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
               <Link href="/catalogo" className={styles.quickLink}>
                 <FileText size={16} aria-hidden="true" />
                 <span>Explorar Catálogo TUPA (115 trámites)</span>
