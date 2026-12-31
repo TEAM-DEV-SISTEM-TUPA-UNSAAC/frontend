@@ -82,7 +82,7 @@ export default function ProcedimientoCard({ procedimiento, detalle = false }: Pr
         {esVirtual && !detalle ? (
           <Link href={detailHref} className={styles.ctaPrimary}>
             <span>Iniciar Trámite Virtual</span>
-            <ArrowUpRight size={16} strokeWidth={2.2} />
+            <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
           </Link>
         ) : (
           <Link href={detailHref} className={styles.ctaSecondary}>

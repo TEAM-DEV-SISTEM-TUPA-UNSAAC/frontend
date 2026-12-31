@@ -117,8 +117,8 @@ function DashboardContenido() {
           <section className={styles.card}>
             <h2>Accesos del sistema</h2>
             <p>
-              La bandeja operativa completa de Mesa de Partes, calificación documental y reportes
-              estadísticos se habilitarán en el siguiente sprint.
+              Consulta el compendio oficial del TUPA vigente o revisa expedientes desde la vista
+              de seguimiento institucional.
             </p>
             <div className={styles.quickLinks}>
               <Link href="/catalogo" className={styles.quickLink}>

@@ -148,7 +148,10 @@ export default function DetalleProcedimiento({
 
   if (activeFailure) {
     return (
-      <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
+      <section
+        role="alert"
+        className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-20 text-center sm:px-6"
+      >
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-rose-100 text-rose-700">
           <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
@@ -314,6 +317,25 @@ export default function DetalleProcedimiento({
             role="tablist"
             aria-label="Información del trámite"
             className="flex overflow-x-auto border-b border-slate-200 bg-slate-50/70"
+            onKeyDown={(event) => {
+              const currentIdx = TABS.findIndex((t) => t.id === activeTab);
+              let nextIdx: number | null = null;
+              if (event.key === "ArrowRight") {
+                nextIdx = (currentIdx + 1) % TABS.length;
+              } else if (event.key === "ArrowLeft") {
+                nextIdx = (currentIdx - 1 + TABS.length) % TABS.length;
+              } else if (event.key === "Home") {
+                nextIdx = 0;
+              } else if (event.key === "End") {
+                nextIdx = TABS.length - 1;
+              }
+              if (nextIdx !== null) {
+                event.preventDefault();
+                const nextTab = TABS[nextIdx];
+                setActiveTab(nextTab.id);
+                document.getElementById(`tab-${nextTab.id}`)?.focus();
+              }
+            }}
           >
             {TABS.map((tab) => {
               const selected = activeTab === tab.id;
@@ -323,6 +345,7 @@ export default function DetalleProcedimiento({
                   id={`tab-${tab.id}`}
                   type="button"
                   role="tab"
+                  tabIndex={selected ? 0 : -1}
                   aria-selected={selected}
                   aria-controls={`panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}

@@ -4,7 +4,7 @@ import DashboardProtegido from "./DashboardProtegido";
 import styles from "./dashboard.module.css";
 
 export const metadata: Metadata = {
-  title: "Panel Administrativo — TUPA UNSAAC",
+  title: "Panel Administrativo",
   description:
     "Panel interno protegido para operadores de Mesa de Partes, evaluadores y administradores del Sistema TUPA UNSAAC.",
 };

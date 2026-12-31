@@ -197,6 +197,12 @@
   font-weight: 600;
 }
 
+.searchInput:focus-within {
+  border-color: #2563eb;
+  background: #ffffff;
+  outline: 2px solid #bfdbfe;
+}
+
 .searchInput input:focus {
   outline: none;
 }

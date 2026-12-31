@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Loader2, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { consumeSessionExpiredFlag } from "@/lib/auth";
 import type { RolUsuario } from "@/types/auth";
 import styles from "./ProtectedRoute.module.css";
 
@@ -32,7 +33,12 @@ export default function ProtectedRoute({
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.replace(`/login?next=${encodeURIComponent(currentUrl)}`);
+      const expired = consumeSessionExpiredFlag();
+      const params = new URLSearchParams({ next: currentUrl });
+      if (expired) {
+        params.set("motivo", "sesion_expirada");
+      }
+      router.replace(`/login?${params.toString()}`);
     }
   }, [isLoading, isAuthenticated, router, currentUrl]);
 

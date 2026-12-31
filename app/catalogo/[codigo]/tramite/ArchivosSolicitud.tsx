@@ -113,10 +113,25 @@ export function VistaPreviaPdf({ archivo, onCerrar }: { archivo: File; onCerrar:
   }, [archivo]);
 
   return (
-    <dialog className={styles.modal} ref={dialog} onClose={onCerrar} aria-labelledby="titulo-vista-pdf">
+    <dialog
+      className={styles.modal}
+      ref={dialog}
+      onClose={onCerrar}
+      onClick={(event) => {
+        if (event.target === dialog.current) {
+          dialog.current.close();
+        }
+      }}
+      aria-labelledby="titulo-vista-pdf"
+    >
       <header>
         <h2 id="titulo-vista-pdf">{archivo.name}</h2>
-        <button type="button" className={styles.botonSecundario} onClick={() => dialog.current?.close()}>
+        <button
+          type="button"
+          className={styles.botonSecundario}
+          onClick={() => dialog.current?.close()}
+          aria-label="Cerrar vista previa del documento"
+        >
           <X size={18} aria-hidden="true" /> Cerrar
         </button>
       </header>
