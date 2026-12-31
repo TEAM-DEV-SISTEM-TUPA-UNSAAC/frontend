@@ -1,0 +1,653 @@
+{
+  "ranAt": "2026-12-31T01:42:12.069Z",
+  "total": 129,
+  "passed": 129,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Home: H1 del Portal TUPA",
+      "pass": true,
+      "detail": "Texto Único de Procedimientos Administrativos (TUPA)"
+    },
+    {
+      "name": "Home KPI: total coincide con API (115)",
+      "pass": true,
+      "detail": "Total de procedimientos 115 Trámites digitales 64 Trámites gratuitos 17 Plazo promedio 8.45 días hábiles"
+    },
+    {
+      "name": "Home KPI: digitales coincide con API (64)",
+      "pass": true,
+      "detail": "Total de procedimientos 115 Trámites digitales 64 Trámites gratuitos 17 Plazo promedio 8.45 días hábiles"
+    },
+    {
+      "name": "Home KPI: gratuitos coincide con API (17)",
+      "pass": true,
+      "detail": "Total de procedimientos 115 Trámites digitales 64 Trámites gratuitos 17 Plazo promedio 8.45 días hábiles"
+    },
+    {
+      "name": "Home KPI: plazo promedio coincide con API (8.45 días hábiles)",
+      "pass": true,
+      "detail": "Total de procedimientos 115 Trámites digitales 64 Trámites gratuitos 17 Plazo promedio 8.45 días hábiles"
+    },
+    {
+      "name": "Home categoría admision: 40 procedimientos",
+      "pass": true,
+      "detail": "Admisión y Convalidación 40 procedimientos"
+    },
+    {
+      "name": "Home categoría certificados: 23 procedimientos",
+      "pass": true,
+      "detail": "Certificados y Constancias 23 procedimientos"
+    },
+    {
+      "name": "Home categoría posgrado: 19 procedimientos",
+      "pass": true,
+      "detail": "Posgrado 19 procedimientos"
+    },
+    {
+      "name": "Home categoría administrativo: 17 procedimientos",
+      "pass": true,
+      "detail": "Administrativo e Institucional 17 procedimientos"
+    },
+    {
+      "name": "Home categoría grados: 16 procedimientos",
+      "pass": true,
+      "detail": "Grados y Títulos 16 procedimientos"
+    },
+    {
+      "name": "Home: 3 procedimientos frecuentes",
+      "pass": true,
+      "detail": "count=3"
+    },
+    {
+      "name": "Home búsqueda navega a /catalogo?q=bachiller",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Home búsqueda: 1 tarjeta",
+      "pass": true,
+      "detail": "cards=1"
+    },
+    {
+      "name": "Home búsqueda: resultado contiene bachiller",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Home chip Grados: 16 resultados",
+      "pass": true,
+      "detail": "count=16"
+    },
+    {
+      "name": "Home chip Grados: pill activo y 12 tarjetas",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Catálogo: 115 resultados / 12 tarjetas",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Catálogo: página 1 de 10",
+      "pass": true,
+      "detail": "Página 1 de 10 (12 registros por vista) 1 2 … 10"
+    },
+    {
+      "name": "Catálogo: Anterior deshabilitado en página 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Catálogo: Siguiente habilitado en página 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Catálogo: página 2",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Catálogo: Siguiente -> página 3",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Catálogo: Anterior -> página 2",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Catálogo: última página (10 de 10, 7 tarjetas)",
+      "pass": true,
+      "detail": "cards=7"
+    },
+    {
+      "name": "Catálogo: página fuera de rango muestra recuperación",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Catálogo: recuperación vuelve a 115",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Pill Virtuales: 64",
+      "pass": true,
+      "detail": "count=64"
+    },
+    {
+      "name": "Pill Virtuales: toggle off -> 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Pill Gratuitos: 17",
+      "pass": true,
+      "detail": "count=17"
+    },
+    {
+      "name": "Pill Gratuitos: 12 tarjetas",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Pill Gratuitos: toggle off -> 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Pill Grados: 16",
+      "pass": true,
+      "detail": "count=16"
+    },
+    {
+      "name": "Pill Grados: toggle off -> 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Pill Admisión: 40",
+      "pass": true,
+      "detail": "count=40"
+    },
+    {
+      "name": "Pill Todos: limpia a 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Catálogo búsqueda con tilde: 22",
+      "pass": true,
+      "detail": "count=22"
+    },
+    {
+      "name": "Catálogo búsqueda con tilde: página 1 de 2",
+      "pass": true,
+      "detail": "Página 1 de 2 (12 registros por vista) 1 2"
+    },
+    {
+      "name": "Catálogo búsqueda sin tilde: 22",
+      "pass": true,
+      "detail": "count=22"
+    },
+    {
+      "name": "Catálogo: limpiar búsqueda -> 115 e input vacío",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Catálogo búsqueda debounced: 1 resultado",
+      "pass": true,
+      "detail": "cards=1"
+    },
+    {
+      "name": "URL directa: 13 resultados",
+      "pass": true,
+      "detail": "count=13"
+    },
+    {
+      "name": "URL directa: input y pill sincronizados",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "URL directa tras recargar: 13 resultados",
+      "pass": true,
+      "detail": "count=13"
+    },
+    {
+      "name": "Sin resultados: 0",
+      "pass": true,
+      "detail": "cards=0"
+    },
+    {
+      "name": "Estado vacío: limpiar filtros -> 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Modal: título Más Filtros (Avanzados)",
+      "pass": true,
+      "detail": "Más Filtros (Avanzados)"
+    },
+    {
+      "name": "Modal: opciones reales (5 grupos, 13 dependencias)",
+      "pass": true,
+      "detail": "cat=5, unit=13"
+    },
+    {
+      "name": "Modal: aplicar virtual+plazo 2a5 -> 25",
+      "pass": true,
+      "detail": "count=25"
+    },
+    {
+      "name": "Modal: badge de filtros activos = 2",
+      "pass": true,
+      "detail": "Más Filtros (Avanzados) 2"
+    },
+    {
+      "name": "Modal: reabre con filtros seleccionados",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Modal: Escape cierra sin alterar URL",
+      "pass": true,
+      "detail": "http://localhost:3000/catalogo?canal_virtual=true&plazo=2a5"
+    },
+    {
+      "name": "Catálogo: Limpiar todo -> 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Modal: quick gratuito se refleja como Gratuitos marcado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Modal: pago reemplaza quick gratuito -> 51",
+      "pass": true,
+      "detail": "count=51"
+    },
+    {
+      "name": "Modal: gratuito eliminado de la URL",
+      "pass": true,
+      "detail": "http://localhost:3000/catalogo?pago=hasta_50"
+    },
+    {
+      "name": "Modal: Limpiar filtros cierra y limpia -> 115",
+      "pass": true,
+      "detail": "count=115"
+    },
+    {
+      "name": "Catálogo: skeletons visibles durante la carga",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Catálogo: carga completa tras skeletons",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Catálogo: estado de error con Reintentar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Catálogo: Reintentar recupera 115 resultados",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Detalle P1: título y código",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: modalidad presencial y monto/plazo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: 3 tabs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: tab Requisitos activo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: 5 acordeones",
+      "pass": true,
+      "detail": "count=5"
+    },
+    {
+      "name": "Detalle P1: acordeón inicia cerrado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: acordeón abre y muestra detalle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: acordeón cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: CTA presencial visible en aside",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: CTA abre tab Canales",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: canales muestra pago, sede y 1 sede",
+      "pass": true,
+      "detail": "Canales y pagos Revisa cómo realizar el pago y dónde presentar tu trámite. Derecho de tramitación S/ 453.00 Realiza el pago en la Caja Central UNSAAC o en el Banco de la Nación, según las indicaciones de la unidad responsable. Conserva el comprobante para presentarlo junto con tu solicitud. Derecho de tramitación: S/ 453.00 Canal virtual Atención presencial La presentación de la solicitud se reali"
+    },
+    {
+      "name": "Detalle P1: mapa cargado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P1: tab Marco Legal",
+      "pass": true,
+      "detail": "Marco legal y plazos Información normativa y datos de evaluación del trámite. CALIFICACIÓN Procedimiento administrativo (PA) SILENCIO ADMINISTRATIVO Silencio positivo UNIDAD RESPONSABLE Decanato de la Facultad PLAZO DE ATENCIÓN 5 días hábiles Base legal Consultar el compendio TUPA vigente de la UNSAAC para la normativa aplicable a este procedimiento. Referencia en el compendio TUPA Este procedimie"
+    },
+    {
+      "name": "Detalle P1 desktop: barra móvil oculta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P2: CTA virtual apunta al portal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P2: 7 sedes y canal virtual Habilitado",
+      "pass": true,
+      "detail": "Canales y pagos Revisa cómo realizar el pago y dónde presentar tu trámite. Derecho de tramitación S/ 9.00 Realiza el pago en la Caja Central UNSAAC o en el Banco de la Nación, según las indicaciones de la unidad responsable. Conserva el comprobante para presentarlo junto con tu solicitud. Derecho de tramitación: S/ 9.00 Canal virtual Habilitado Este trámite admite solicitud virtual. Puedes iniciar tu solicitud en línea desde el portal institucional. Ir al portal de trámites Sedes de presentación"
+    },
+    {
+      "name": "Detalle P2: mapa cargado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P3: gratuito",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle P3: mensaje de gratuidad",
+      "pass": true,
+      "detail": "Canales y pagos Revisa cómo realizar el pago y dónde presentar tu trámite. Derecho de tramitación Gratuito Este procedimiento es gratuito. No se requiere efectuar pago alguno por el derecho de tramitación. Canal virtual Habilitado Este trámite admite solicitud virtual. Puedes iniciar tu solicitud en línea desde el portal institucional. Ir al portal"
+    },
+    {
+      "name": "Detalle 404: mensaje y código",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Detalle 404: Volver al catálogo -> 115",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "name": "Redirect /catalogo/requisitos -> /catalogo/PA51000A49",
+      "pass": true,
+      "detail": "http://localhost:3000/catalogo/PA51000A49"
+    },
+    {
+      "name": "Ayuda: sin enlaces a /healp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Ayuda: orientación y normativa",
+      "pass": true,
+      "detail": "Portal de Transparencia y Servicios TUPA Orientación al usuario UNSAAC PORTAL TUPA DIGITAL Inicio Catálogo TUPA Categorías Ayuda y orientación Inicio › Ayuda Ayuda y orientación Encuentra el trámite adecuado y revisa cómo presentar tu solicitud. Consulta sobre un trámite Busca por nombre o código en"
+    },
+    {
+      "name": "Ruta /healp devuelve 404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "404 global: mensaje amigable",
+      "pass": true,
+      "detail": "Portal de Transparencia y Servicios TUPA Orientación al usuario UNSAAC PORTAL TUPA DIGITAL Inicio Catálogo TUPA Categorías Ayuda y orientación Error 404 No encontramos la página que buscas Es posible "
+    },
+    {
+      "name": "Sin enlaces internos rotos en Home/Catálogo/Detalle/Ayuda",
+      "pass": true,
+      "detail": "24 enlaces; "
+    },
+    {
+      "name": "Sin referencias internas a /healp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Desktop 1440: sin errores de consola/página",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Home: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Home: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390 Home: menú móvil abre",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Home: menú navega a Ayuda y cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Ayuda: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Ayuda: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390 Catálogo: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Catálogo: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390 Modal: bottom sheet cabe en viewport",
+      "pass": true,
+      "detail": "{\"x\":0,\"y\":124.71875,\"width\":390,\"height\":719.28125}"
+    },
+    {
+      "name": "390 Modal: alineado al borde inferior",
+      "pass": true,
+      "detail": "{\"x\":0,\"y\":124.71875,\"width\":390,\"height\":719.28125}"
+    },
+    {
+      "name": "390 Modal abierto: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Modal abierto: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390 Modal: Escape cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Detalle P1: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Detalle P1: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390 Detalle P1: barra inferior visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Detalle P1: barra inferior dentro del viewport",
+      "pass": true,
+      "detail": "{\"x\":0,\"y\":798,\"width\":390,\"height\":46}"
+    },
+    {
+      "name": "390 Detalle P1: CTA barra abre Canales",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Detalle P1 canales: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Detalle P1 canales: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390 Detalle P2: CTA virtual en barra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390 Detalle P2 canales: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=390, body=390, vw=390"
+    },
+    {
+      "name": "390 Detalle P2 canales: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: sin errores de consola/página",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768 Home: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=768, body=768, vw=768"
+    },
+    {
+      "name": "768 Home: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768 Catálogo: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=768, body=768, vw=768"
+    },
+    {
+      "name": "768 Catálogo: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768 Detalle P1: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=768, body=768, vw=768"
+    },
+    {
+      "name": "768 Detalle P1: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768 Detalle P1 canales: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=768, body=768, vw=768"
+    },
+    {
+      "name": "768 Detalle P1 canales: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440 Home: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=1440, body=1440, vw=1440"
+    },
+    {
+      "name": "1440 Home: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440 Catálogo: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=1440, body=1440, vw=1440"
+    },
+    {
+      "name": "1440 Catálogo: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440 Detalle P1: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=1440, body=1440, vw=1440"
+    },
+    {
+      "name": "1440 Detalle P1: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440 Detalle P2: sin scroll horizontal",
+      "pass": true,
+      "detail": "scrollWidth=1440, body=1440, vw=1440"
+    },
+    {
+      "name": "1440 Detalle P2: sin elementos fuera del viewport",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}
