@@ -5,6 +5,7 @@ import {
   LayoutGrid, ListChecks, Search, Smartphone, UserRound, Wallet,
 } from "lucide-react";
 import ProcedimientoCard from "@/components/Catalogo/ProcedimientoCard";
+import ConsultaRapidaWidget from "@/components/Solicitudes/ConsultaRapidaWidget";
 import { getCatalogoKPIs } from "@/lib/api";
 import type { GrupoPortalConCategorias } from "@/types/catalogo";
 import styles from "./home.module.css";
@@ -188,6 +189,8 @@ export default function Home() {
           Ayuda y orientación <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </section>
+
+      <ConsultaRapidaWidget />
     </div>
   );
 }

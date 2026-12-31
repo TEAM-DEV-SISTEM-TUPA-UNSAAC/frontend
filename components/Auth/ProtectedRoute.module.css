@@ -1,0 +1,104 @@
+.estado {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 16px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.spinner {
+  color: #1d4ed8;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pagina {
+  width: 100%;
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+.card {
+  padding: 32px 28px;
+  border-radius: 16px;
+  border: 1px solid #dbe4f0;
+  background: var(--bg-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.card h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btnPrimario,
+.btnSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.btnPrimario {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.btnPrimario:hover {
+  background: #1e40af;
+}
+
+.btnSecundario {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--text-primary);
+}
+
+.btnSecundario:hover {
+  background: #f1f5f9;
+}
