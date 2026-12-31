@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -16,9 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UNSAAC - Portal TUPA Digital | Sistema de Trámite Documentario",
+  title: {
+    default: "UNSAAC - Portal TUPA Digital | Sistema de Trámite Documentario",
+    template: "%s | TUPA UNSAAC",
+  },
   description:
-    "Consulte requisitos oficiales, tarifas, plazos y modalidades de tramitación de la Universidad Nacional de San Antonio Abad del Cusco (TUPA).",
+    "Consulte los requisitos oficiales, tarifas, plazos y modalidades de tramitación de la Universidad Nacional de San Antonio Abad del Cusco (TUPA).",
   keywords: [
     "UNSAAC",
     "TUPA",
@@ -29,17 +33,20 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-        <Suspense fallback={null}><Navbar /></Suspense>
-        <main style={{ flex: 1 }}>{children}</main>
-        <Suspense fallback={null}><Footer /></Suspense>
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
+        <main className="flex flex-1 flex-col">{children}</main>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );
