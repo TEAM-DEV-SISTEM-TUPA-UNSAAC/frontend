@@ -118,14 +118,22 @@ function FiltrosAvanzadosModalContent({
         : "all";
 
   const handleTogglePago = (rango: PagoRango) => {
-    setDraft((prev) => {
-      const nextPagos = toggleInArray(prev.pagos, rango);
-      return {
-        ...prev,
-        pagos: nextPagos,
-        gratuito: rango === "gratuito" ? null : prev.gratuito,
-      };
-    });
+    if (rango === "gratuito") {
+      setDraft((prev) => {
+        const active = prev.gratuito === true || prev.pagos.includes("gratuito");
+        return {
+          ...prev,
+          gratuito: active ? null : true,
+          pagos: [],
+        };
+      });
+      return;
+    }
+    setDraft((prev) => ({
+      ...prev,
+      pagos: toggleInArray(prev.pagos, rango),
+      gratuito: null,
+    }));
   };
 
   const isPagoGratuitoChecked = draft.gratuito === true || draft.pagos.includes("gratuito");

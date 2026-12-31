@@ -2,6 +2,7 @@ import type {
   GrupoPortalSlug,
   ModalidadAtencion,
   SilencioAdministrativo,
+  TipoTramite,
 } from "@/types/catalogo";
 
 export function formatTasaSoles(monto: number, esGratuito: boolean): string {
@@ -23,6 +24,55 @@ export function formatRequisitosCount(count: number): string {
     return "1 requisito";
   }
   return `${count} requisitos`;
+}
+
+export function formatMonto(monto: number, esGratuito: boolean): string {
+  if (esGratuito || monto <= 0) {
+    return "Gratuito";
+  }
+  return `S/ ${monto.toFixed(2)}`;
+}
+
+export function formatPlazo(dias: number): string {
+  return formatPlazoDias(dias);
+}
+
+export function formatModalidadBadge(modalidad: ModalidadAtencion): string {
+  switch (modalidad) {
+    case "VIRTUAL":
+      return "Virtual Habilitado";
+    case "PRESENCIAL":
+      return "Presencial Obligatorio";
+    case "MIXTO":
+      return "Virtual y Presencial";
+  }
+}
+
+export function formatSilencioAdministrativo(
+  silencio: SilencioAdministrativo,
+): string {
+  switch (silencio) {
+    case "POSITIVO":
+      return "Silencio positivo";
+    case "NEGATIVO":
+      return "Silencio negativo";
+    case "AUTOMATICA":
+      return "Aprobación automática";
+    case "NO_APLICA":
+      return "No aplica (servicio)";
+  }
+}
+
+export function formatTipoTramite(tipo: TipoTramite): string {
+  return tipo === "PA" ? "Procedimiento administrativo" : "Servicio exclusivo";
+}
+
+export function pluralize(
+  cantidad: number,
+  singular: string,
+  plural: string,
+): string {
+  return `${cantidad} ${cantidad === 1 ? singular : plural}`;
 }
 
 export function getModalidadBadgeLabel(

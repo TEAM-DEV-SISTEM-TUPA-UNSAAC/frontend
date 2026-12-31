@@ -38,7 +38,7 @@ import ProcedimientoCard from "@/components/Catalogo/ProcedimientoCard";
 import FiltrosAvanzadosModal from "@/components/Catalogo/FiltrosAvanzadosModal";
 import styles from "./catalogo.module.css";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 12;
 
 const EMPTY_FILTROS: CatalogoFiltrosState = {
   q: "",
@@ -258,6 +258,7 @@ function CatalogoContent() {
   const [data, setData] = useState<PaginatedResponse<ProcedimientoResumen> | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [pageOutOfRange, setPageOutOfRange] = useState(false);
   const [retryCounter, setRetryCounter] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -305,6 +306,7 @@ function CatalogoContent() {
     const fetchCatalogo = async () => {
       setLoading(true);
       setErrorMessage(null);
+      setPageOutOfRange(false);
       try {
         const response = await getProcedimientos(toApiQueryParams(filtros), {
           signal: controller.signal,
@@ -314,6 +316,10 @@ function CatalogoContent() {
       } catch (err) {
         if (!active) return;
         if (err instanceof DOMException && err.name === "AbortError") return;
+        if (err instanceof ApiError && err.status === 404 && filtros.page > 1) {
+          setPageOutOfRange(true);
+          return;
+        }
         const msg =
           err instanceof ApiError
             ? err.message
@@ -358,9 +364,7 @@ function CatalogoContent() {
     updateFiltros({
       ...filtros,
       gratuito: currentlyActive ? null : true,
-      pagos: currentlyActive
-        ? filtros.pagos.filter((p) => p !== "gratuito")
-        : filtros.pagos,
+      pagos: [],
       page: 1,
     });
   };
@@ -722,7 +726,7 @@ function CatalogoContent() {
 
         {/* Mobile Counter + Filtros Trigger (390px) */}
         <div className={styles.mobileToolbar}>
-          <span className={styles.mobileCount}>
+          <span className={styles.mobileCount} role="status" aria-live="polite">
             {loading ? "Cargando..." : `${totalCount} procedimientos`}
           </span>
           <button
@@ -771,7 +775,7 @@ function CatalogoContent() {
           ================================================================ */}
       <div ref={resultsTopRef} className={styles.resultsHeader}>
         <h2 className={styles.resultsTitle}>Resultados del catálogo</h2>
-        <span className={styles.resultsSummary}>
+        <span className={styles.resultsSummary} role="status" aria-live="polite">
           {loading
             ? "Actualizando resultados..."
             : `${totalCount} procedimientos en el catálogo · TUPA 2024`}
@@ -797,6 +801,28 @@ function CatalogoContent() {
         </div>
       )}
 
+      {/* Estado de página fuera de rango */}
+      {!loading && pageOutOfRange && (
+        <div className={styles.stateCard} role="alert">
+          <div className={styles.stateIconError}>
+            <AlertCircle size={26} />
+          </div>
+          <h3 className={styles.stateTitle}>Página no disponible</h3>
+          <p className={styles.stateText}>
+            La página solicitada no existe o está fuera de rango. Puedes volver a
+            la primera página de resultados.
+          </p>
+          <button
+            type="button"
+            className={styles.stateActionBtn}
+            onClick={() => updateFiltros({ ...filtros, page: 1 })}
+          >
+            <Home size={15} />
+            <span>Ir a la primera página</span>
+          </button>
+        </div>
+      )}
+
       {/* Estado de Carga (Skeletons) */}
       {loading && (
         <div className={styles.cardsGrid} aria-busy="true" aria-label="Cargando trámites">
@@ -817,7 +843,7 @@ function CatalogoContent() {
       )}
 
       {/* Estado Vacío */}
-      {!loading && !errorMessage && data && data.results.length === 0 && (
+      {!loading && !errorMessage && !pageOutOfRange && data && data.results.length === 0 && (
         <div className={styles.stateCard}>
           <div className={styles.stateIconEmpty}>
             <Search size={26} />
@@ -838,7 +864,7 @@ function CatalogoContent() {
       )}
 
       {/* Grilla real de tarjetas */}
-      {!loading && !errorMessage && data && data.results.length > 0 && (
+      {!loading && !errorMessage && !pageOutOfRange && data && data.results.length > 0 && (
         <>
           <div className={styles.cardsGrid}>
             {data.results.map((procedimiento) => (
