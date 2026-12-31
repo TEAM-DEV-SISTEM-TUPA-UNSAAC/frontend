@@ -1,0 +1,284 @@
+{
+  "ranAt": "2026-12-31T01:48:18.550Z",
+  "total": 46,
+  "passed": 46,
+  "failed": 0,
+  "results": [
+    {
+      "browser": "chromium",
+      "name": "Home renderiza H1 y KPI 115",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Home 1440 sin scroll horizontal",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"bodyWidth\":1440,\"vw\":1440}"
+    },
+    {
+      "browser": "chromium",
+      "name": "Catálogo: 12 tarjetas en página 1",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "chromium",
+      "name": "Pill Virtuales -> 64",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "chromium",
+      "name": "Toggle off Virtuales -> 115",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "chromium",
+      "name": "Modal Más Filtros abre",
+      "pass": true,
+      "detail": "Más Filtros (Avanzados)"
+    },
+    {
+      "browser": "chromium",
+      "name": "Modal cierra con Escape",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Paginación a página 2",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: título, modalidad y plazo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: 3 pestañas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: 8 requisitos en acordeones",
+      "pass": true,
+      "detail": "count=8"
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: acordeón abre y muestra contenido",
+      "pass": true,
+      "detail": "Requisitos y documentos\n\nDespliega cada requisito para revisar el detalle comple"
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: acordeón cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: canales con sede y canal virtual",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: CTA externo seguro",
+      "pass": true,
+      "detail": "https://tupa.unsaac.edu.pe _blank noopener noreferrer"
+    },
+    {
+      "browser": "chromium",
+      "name": "Detalle P2: marco legal con silencio y plazo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Ayuda renderiza y no enlaza /healp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "/healp responde 404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "browser": "chromium",
+      "name": "Móvil catálogo 390 sin scroll horizontal",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"bodyWidth\":390,\"vw\":390}"
+    },
+    {
+      "browser": "chromium",
+      "name": "Móvil bottom sheet cabe y se ancla abajo",
+      "pass": true,
+      "detail": "{\"x\":0,\"y\":0,\"width\":390,\"height\":844}"
+    },
+    {
+      "browser": "chromium",
+      "name": "Móvil detalle 390 sin scroll y barra inferior visible",
+      "pass": true,
+      "detail": "{\"ov\":{\"scrollWidth\":390,\"bodyWidth\":390,\"vw\":390},\"barBox\":{\"x\":0,\"y\":798,\"width\":390,\"height\":46}}"
+    },
+    {
+      "browser": "chromium",
+      "name": "Móvil barra inferior abre Canales",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "chromium",
+      "name": "Sin errores de consola/página",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Home renderiza H1 y KPI 115",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Home 1440 sin scroll horizontal",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"bodyWidth\":1440,\"vw\":1440}"
+    },
+    {
+      "browser": "firefox",
+      "name": "Catálogo: 12 tarjetas en página 1",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "firefox",
+      "name": "Pill Virtuales -> 64",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "firefox",
+      "name": "Toggle off Virtuales -> 115",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "firefox",
+      "name": "Modal Más Filtros abre",
+      "pass": true,
+      "detail": "Más Filtros (Avanzados)"
+    },
+    {
+      "browser": "firefox",
+      "name": "Modal cierra con Escape",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Paginación a página 2",
+      "pass": true,
+      "detail": "cards=12"
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: título, modalidad y plazo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: 3 pestañas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: 8 requisitos en acordeones",
+      "pass": true,
+      "detail": "count=8"
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: acordeón abre y muestra contenido",
+      "pass": true,
+      "detail": "Requisitos y documentos\n\nDespliega cada requisito para revisar el detalle comple"
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: acordeón cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: canales con sede y canal virtual",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: CTA externo seguro",
+      "pass": true,
+      "detail": "https://tupa.unsaac.edu.pe _blank noopener noreferrer"
+    },
+    {
+      "browser": "firefox",
+      "name": "Detalle P2: marco legal con silencio y plazo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Ayuda renderiza y no enlaza /healp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "/healp responde 404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "browser": "firefox",
+      "name": "Móvil catálogo 390 sin scroll horizontal",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"bodyWidth\":390,\"vw\":390}"
+    },
+    {
+      "browser": "firefox",
+      "name": "Móvil bottom sheet cabe y se ancla abajo",
+      "pass": true,
+      "detail": "{\"x\":0,\"y\":0,\"width\":390,\"height\":844}"
+    },
+    {
+      "browser": "firefox",
+      "name": "Móvil detalle 390 sin scroll y barra inferior visible",
+      "pass": true,
+      "detail": "{\"ov\":{\"scrollWidth\":390,\"bodyWidth\":390,\"vw\":390},\"barBox\":{\"x\":0,\"y\":798,\"width\":390,\"height\":46}}"
+    },
+    {
+      "browser": "firefox",
+      "name": "Móvil barra inferior abre Canales",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "browser": "firefox",
+      "name": "Sin errores de consola/página",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
