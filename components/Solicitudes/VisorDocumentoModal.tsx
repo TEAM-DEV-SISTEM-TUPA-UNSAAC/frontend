@@ -56,6 +56,9 @@ export default function VisorDocumentoModal({ fuente, onCerrar }: VisorDocumento
       return;
     }
 
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     if (!dialog.open) {
       dialog.showModal();
     }
@@ -120,6 +123,7 @@ export default function VisorDocumentoModal({ fuente, onCerrar }: VisorDocumento
       if (createdUrl) {
         URL.revokeObjectURL(createdUrl);
       }
+      previouslyFocused?.focus();
     };
   }, [fuente, sourceKey]);
 
@@ -171,11 +175,17 @@ export default function VisorDocumentoModal({ fuente, onCerrar }: VisorDocumento
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.btnSecundario}
+                  aria-label="Abrir documento en una pestaña nueva"
                 >
                   <ExternalLink size={16} aria-hidden="true" />
                   <span>Abrir pestaña</span>
                 </a>
-                <button type="button" className={styles.btnPrimario} onClick={handleDownload}>
+                <button
+                  type="button"
+                  className={styles.btnPrimario}
+                  onClick={handleDownload}
+                  aria-label="Descargar documento"
+                >
                   <Download size={16} aria-hidden="true" />
                   <span>Descargar</span>
                 </button>

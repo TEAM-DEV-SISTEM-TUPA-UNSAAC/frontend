@@ -93,6 +93,9 @@ export default function LoginDual() {
   // Feedback del formulario principal
   const [enviando, setEnviando] = useState(false);
   const [errorGeneral, setErrorGeneral] = useState("");
+  const [avisoSesionExpirada, setAvisoSesionExpirada] = useState(
+    () => searchParams.get("motivo") === "sesion_expirada"
+  );
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   // Modal Consulta Rápida
@@ -122,6 +125,7 @@ export default function LoginDual() {
 
   function limpiarErrores() {
     setErrorGeneral("");
+    setAvisoSesionExpirada(false);
     setFieldErrors({});
   }
 
@@ -431,11 +435,24 @@ export default function LoginDual() {
             )}
 
             {/* Tabs Duales */}
-            <div className={styles.tabList} role="tablist" aria-label="Tipo de acceso">
+            <div
+              className={styles.tabList}
+              role="tablist"
+              aria-label="Tipo de acceso"
+              onKeyDown={(event) => {
+                if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                  event.preventDefault();
+                  const siguiente: TabLogin = tab === "ciudadano" ? "personal" : "ciudadano";
+                  cambiarTab(siguiente);
+                  document.getElementById(`tab-${siguiente}`)?.focus();
+                }
+              }}
+            >
               <button
                 type="button"
                 role="tab"
                 id="tab-ciudadano"
+                tabIndex={tab === "ciudadano" ? 0 : -1}
                 aria-selected={tab === "ciudadano"}
                 aria-controls="panel-ciudadano"
                 className={`${styles.tabBtn} ${tab === "ciudadano" ? styles.tabActive : ""}`}
@@ -448,6 +465,7 @@ export default function LoginDual() {
                 type="button"
                 role="tab"
                 id="tab-personal"
+                tabIndex={tab === "personal" ? 0 : -1}
                 aria-selected={tab === "personal"}
                 aria-controls="panel-personal"
                 className={`${styles.tabBtn} ${tab === "personal" ? styles.tabActive : ""}`}
@@ -457,6 +475,16 @@ export default function LoginDual() {
                 <span>Personal &amp; Docentes</span>
               </button>
             </div>
+
+            {avisoSesionExpirada && !errorGeneral && (
+              <div className={styles.infoBanner} role="status" aria-live="polite">
+                <Info size={16} aria-hidden="true" />
+                <p>
+                  Tu sesión expiró por seguridad. Inicia sesión nuevamente para continuar con tu
+                  trámite.
+                </p>
+              </div>
+            )}
 
             {errorGeneral && (
               <div className={styles.errorAlert} role="alert">

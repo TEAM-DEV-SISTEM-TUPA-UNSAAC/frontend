@@ -29,6 +29,7 @@ import {
 import VisorDocumentoModal from "@/components/Solicitudes/VisorDocumentoModal";
 import type { FuenteDocumentoModal } from "@/components/Solicitudes/VisorDocumentoModal";
 import { ApiError, getProcedimientoByCodigo } from "@/lib/api";
+import { subscribeAuthChange } from "@/lib/auth";
 import {
   getExpedienteDetalle,
   getStoredAccessToken,
@@ -56,7 +57,6 @@ type ResultadoCarga =
   | { key: string; tipo: "listo"; expediente: ExpedienteDetalle }
   | { key: string; tipo: "error"; status: number; mensaje: string };
 
-const sinSuscripcion = () => () => {};
 const getClientAuthState = (): "autenticado" | "anonimo" =>
   getStoredAccessToken() ? "autenticado" : "anonimo";
 const getServerAuthState = (): "cargando" => "cargando";
@@ -313,7 +313,7 @@ export default function SubsanacionExpediente({ codigo }: SubsanacionExpedienteP
   const [ahoraMs, setAhoraMs] = useState(() => Date.now());
 
   const authState = useSyncExternalStore(
-    sinSuscripcion,
+    subscribeAuthChange,
     getClientAuthState,
     getServerAuthState
   );

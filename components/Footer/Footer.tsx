@@ -44,7 +44,12 @@ export default function Footer() {
             <ul className={styles.linkList}>
               <li><Link href="/ayuda#normativa" className={styles.footerLink}>Normativa del TUPA</Link></li>
               <li>
-                <a href="https://www.transparencia.gob.pe/" className={styles.footerLink}>
+                <a
+                  href="https://www.transparencia.gob.pe/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerLink}
+                >
                   Portal de Transparencia Estándar
                 </a>
               </li>

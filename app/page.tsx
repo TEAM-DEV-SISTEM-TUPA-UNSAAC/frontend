@@ -167,10 +167,26 @@ async function HomeContent() {
   );
 }
 
+function HomeSkeleton() {
+  return (
+    <>
+      <Hero />
+      <div className={styles.indicators} role="status" aria-label="Cargando indicadores del TUPA">
+        {[1, 2, 3, 4].map((item) => (
+          <div key={item} className={`${styles.indicator} ${styles.skeletonCard}`} aria-hidden="true">
+            <span className={styles.skeletonLine} />
+            <span className={styles.skeletonValue} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function Home() {
   return (
     <div className={styles.container}>
-      <Suspense fallback={<><Hero /><p className={styles.notice} role="status">Cargando datos del TUPA…</p></>}>
+      <Suspense fallback={<HomeSkeleton />}>
         <HomeContent />
       </Suspense>
 

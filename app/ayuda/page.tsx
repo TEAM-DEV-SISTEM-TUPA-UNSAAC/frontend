@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "../consulta.module.css";
 
-export const metadata: Metadata = { title: "Ayuda y orientación | TUPA UNSAAC" };
+export const metadata: Metadata = { title: "Ayuda y orientación" };
 
 export default function AyudaPage() {
   return (
@@ -31,7 +31,15 @@ export default function AyudaPage() {
         <h2>Normativa del TUPA</h2>
         <p>
           Revisa el marco legal y el número de página del compendio en la ficha del trámite.
-          Consulta también el <a href="https://www.transparencia.gob.pe/">Portal de Transparencia Estándar</a>.
+          Consulta también el{" "}
+          <a
+            href="https://www.transparencia.gob.pe/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portal de Transparencia Estándar
+          </a>
+          .
         </p>
       </section>
     </div>

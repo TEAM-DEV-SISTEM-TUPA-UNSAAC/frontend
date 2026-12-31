@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, FileText, ShieldCheck } from "lucide-react";
 import type { ProcedimientoDetalle } from "@/types/catalogo";
+import { ApiError } from "@/lib/api";
 import { formatPlazoDias, formatTasaSoles } from "@/lib/formatters";
 import { ArchivoSolicitud, VistaPreviaPdf } from "./ArchivosSolicitud";
 import {
@@ -210,10 +211,14 @@ function Formulario({
       if (!numero_expediente?.trim()) throw new Error("La API no devolvió el número de expediente.");
       limpiarBorrador(clave);
       router.replace(`/solicitudes/${encodeURIComponent(numero_expediente.trim())}?nuevo=1`);
-    } catch {
+    } catch (error: unknown) {
       enviarEnCurso.current = false;
       setEnviando(false);
-      setErrorPaso("No pudimos confirmar el envío. Vuelve a intentarlo.");
+      setErrorPaso(
+        error instanceof ApiError
+          ? error.message
+          : "No pudimos confirmar el envío. Vuelve a intentarlo."
+      );
     }
   }
 

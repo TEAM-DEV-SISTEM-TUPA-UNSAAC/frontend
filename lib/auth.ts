@@ -14,6 +14,7 @@ import type {
 const ACCESS_TOKEN_KEY = "tupa_access_token";
 const REFRESH_TOKEN_KEY = "tupa_refresh_token";
 const USER_PROFILE_KEY = "tupa_user_perfil";
+const SESSION_EXPIRED_KEY = "tupa_session_expired";
 const AUTH_CHANGE_EVENT = "tupa:auth-change";
 
 const LEGACY_ACCESS_KEYS = ["access_token", "tupa.access"] as const;
@@ -124,6 +125,7 @@ export function saveStoredSession(
   try {
     window.localStorage.setItem(ACCESS_TOKEN_KEY, tokens.access);
     window.localStorage.setItem(REFRESH_TOKEN_KEY, tokens.refresh);
+    window.sessionStorage.removeItem(SESSION_EXPIRED_KEY);
     if (user) {
       window.localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(user));
     }
@@ -131,6 +133,28 @@ export function saveStoredSession(
     // El navegador bloqueó el acceso a localStorage.
   }
   emitAuthChange();
+}
+
+export function markSessionExpired(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(SESSION_EXPIRED_KEY, "1");
+  } catch {
+    // Ignorar si sessionStorage no está disponible.
+  }
+}
+
+export function consumeSessionExpiredFlag(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const expired = window.sessionStorage.getItem(SESSION_EXPIRED_KEY) === "1";
+    if (expired) {
+      window.sessionStorage.removeItem(SESSION_EXPIRED_KEY);
+    }
+    return expired;
+  } catch {
+    return false;
+  }
 }
 
 export function saveStoredUser(user: UsuarioPerfil): void {
@@ -246,7 +270,13 @@ export async function refreshAccessToken(
   options: FetchOptions = {}
 ): Promise<string | null> {
   const refresh = explicitRefreshToken?.trim() || getStoredRefreshToken();
-  if (!refresh) return null;
+  if (!refresh) {
+    if (!explicitRefreshToken && getStoredAccessToken()) {
+      markSessionExpired();
+      clearStoredSession();
+    }
+    return null;
+  }
 
   if (!explicitRefreshToken && inflightRefresh) {
     return inflightRefresh;
@@ -271,6 +301,7 @@ export async function refreshAccessToken(
       return nextAccess;
     } catch (error) {
       if (error instanceof ApiError && (error.status === 400 || error.status === 401)) {
+        markSessionExpired();
         clearStoredSession();
       }
       return null;
