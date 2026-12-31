@@ -1,0 +1,353 @@
+.hoja {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 20px 22px;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 794px;
+  margin-inline: auto;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #0b192c;
+}
+
+.institucion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.escudo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: #0b192c;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.uniNombre {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #0b192c;
+}
+
+.uniSub {
+  font-size: 10px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.tituloBloque {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.etiquetaOficial {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.tituloBloque h1 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0b192c;
+  margin-top: 4px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 144px;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.identidad {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.codigoFila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.codigo {
+  font-family: var(--font-code);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #0b192c;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.badgeEstado {
+  display: inline-block;
+  border: 1px solid #1d4ed8;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+}
+
+.metaGrid dt,
+.datosGrid dt {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.metaGrid dd,
+.datosGrid dd {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-code);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.qrBloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-left: 1px dashed #cbd5e1;
+  padding-left: 12px;
+  text-align: center;
+}
+
+.qrMarco {
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  line-height: 0;
+}
+
+.qrTexto {
+  font-size: 9px;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.seccion {
+  margin-top: 12px;
+}
+
+.seccion h2 {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0b192c;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.procedimientoCaja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  margin-bottom: 8px;
+}
+
+.codProc {
+  font-family: var(--font-code);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.nomProc {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.datosGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+}
+
+.tabla th,
+.tabla td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #334155;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.colArchivo {
+  overflow-wrap: anywhere;
+}
+
+.pesoArchivo {
+  color: #64748b;
+  font-size: 9.5px;
+}
+
+.vacio {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.pie {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px solid #cbd5e1;
+}
+
+.avisoLegal {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.avisoLegal svg {
+  flex-shrink: 0;
+  color: #1d4ed8;
+  margin-top: 1px;
+}
+
+.pieMeta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #cbd5e1;
+  font-family: var(--font-code);
+  font-size: 8.5px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .hoja {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    max-width: none;
+    width: 100%;
+    page-break-inside: avoid;
+  }
+
+  .seccion,
+  .heroGrid,
+  .pie {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 600px) {
+  .cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tituloBloque {
+    text-align: left;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .qrBloque {
+    border-left: none;
+    border-top: 1px dashed #cbd5e1;
+    padding-left: 0;
+    padding-top: 10px;
+  }
+
+  .metaGrid,
+  .datosGrid {
+    grid-template-columns: 1fr;
+  }
+}

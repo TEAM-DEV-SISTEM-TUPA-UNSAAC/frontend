@@ -103,3 +103,31 @@ textarea {
 dialog {
   max-width: none;
 }
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    max-width: none !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+    flex: none !important;
+  }
+}
